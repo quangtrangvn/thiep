@@ -6,8 +6,6 @@
 
   const $ = (id) => document.getElementById(id);
   const STORAGE_KEY = "thiep_dam_hoi_wishes_v1";
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let countdownTimer = null;
   let toastTimer = null;
@@ -118,9 +116,12 @@
     if (!overlay || overlay.classList.contains("opened")) return;
     overlay.classList.add("opened");
     document.body.classList.remove("intro-locked");
+    document.body.classList.add("is-opened");
+    celebrateGoldDust();
+
     setTimeout(() => {
       overlay.style.display = "none";
-    }, 750);
+    }, 850);
 
     if (audioEl && !isPlaying) {
       audioEl.play().then(() => {
@@ -151,22 +152,42 @@
     openBtn.addEventListener("click", openInvite);
   }
 
-  function initGoldShimmer() {
-    if (prefersReducedMotion) return;
+  function initFallingPetals() {
     const layer = $("shimmerLayer");
     if (!layer) return;
+    layer.innerHTML = "";
 
-    const count = 12;
+    const colors = [
+      "rgba(156, 43, 43, 0.55)",
+      "rgba(184, 138, 68, 0.62)",
+      "rgba(229, 207, 163, 0.72)",
+      "rgba(122, 28, 28, 0.45)"
+    ];
+
+    const count = 16;
+    const svgNS = "http://www.w3.org/2000/svg";
+
     for (let i = 0; i < count; i++) {
-      const dot = document.createElement("span");
-      dot.className = "shimmer-dot";
-      const size = (3 + Math.random() * 3).toFixed(1);
-      dot.style.width = size + "px";
-      dot.style.height = size + "px";
-      dot.style.left = (Math.random() * 100).toFixed(1) + "%";
-      dot.style.animationDuration = (11 + Math.random() * 9).toFixed(1) + "s";
-      dot.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
-      layer.appendChild(dot);
+      const wrap = document.createElement("span");
+      wrap.className = "petal-fall";
+      const size = 10 + Math.random() * 8;
+      wrap.style.width = size.toFixed(0) + "px";
+      wrap.style.height = (size * 1.25).toFixed(0) + "px";
+      wrap.style.left = (Math.random() * 96).toFixed(1) + "%";
+      wrap.style.animationDuration = (9 + Math.random() * 7).toFixed(1) + "s";
+      wrap.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 30");
+      svg.style.animationDuration = (4 + Math.random() * 4).toFixed(1) + "s";
+
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", "M12 1C18 8 23 15 19 23C16.5 27.5 12 29 12 29C12 29 7.5 27.5 5 23C1 15 6 8 12 1Z");
+      path.setAttribute("fill", colors[i % colors.length]);
+
+      svg.appendChild(path);
+      wrap.appendChild(svg);
+      layer.appendChild(wrap);
     }
   }
 
@@ -174,7 +195,7 @@
     const nodes = document.querySelectorAll(".reveal");
     if (!nodes.length) return;
 
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       nodes.forEach((el) => el.classList.add("is-visible"));
       return;
     }
@@ -188,33 +209,32 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
     );
 
     nodes.forEach((el) => observer.observe(el));
   }
 
   function celebrateGoldDust() {
-    if (prefersReducedMotion) return;
     const canvas = document.createElement("canvas");
     canvas.style.position = "fixed";
     canvas.style.inset = "0";
     canvas.style.width = "100%";
     canvas.style.height = "100%";
     canvas.style.pointerEvents = "none";
-    canvas.style.zIndex = "90";
+    canvas.style.zIndex = "95";
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext("2d");
     const colors = ["#b88a44", "#e5cfa3", "#7a1c1c", "#d9b471"];
-    const particles = Array.from({ length: 28 }, () => ({
-      x: canvas.width * (0.3 + Math.random() * 0.4),
-      y: canvas.height * 0.65,
-      vx: (Math.random() - 0.5) * 4.2,
-      vy: -(4 + Math.random() * 4.5),
-      size: 2.5 + Math.random() * 3,
+    const particles = Array.from({ length: 38 }, () => ({
+      x: canvas.width * (0.25 + Math.random() * 0.5),
+      y: canvas.height * 0.58,
+      vx: (Math.random() - 0.5) * 5.2,
+      vy: -(4.5 + Math.random() * 5.5),
+      size: 2.5 + Math.random() * 3.5,
       alpha: 1,
       color: colors[Math.floor(Math.random() * colors.length)]
     }));
@@ -227,14 +247,14 @@
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.16;
-        p.alpha = Math.max(0, 1 - elapsed / 1200);
+        p.alpha = Math.max(0, 1 - elapsed / 1400);
         ctx.globalAlpha = p.alpha;
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
       });
-      if (elapsed < 1200) {
+      if (elapsed < 1400) {
         requestAnimationFrame(frame);
       } else {
         canvas.remove();
@@ -686,6 +706,6 @@
   initGiftQR();
   initModals();
   initBackToTop();
-  initGoldShimmer();
+  initFallingPetals();
   initScrollReveal();
 })();
