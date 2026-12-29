@@ -309,6 +309,8 @@ body {
   font-weight: 600;
   margin: 0 0 6px;
   color: var(--ink);
+  white-space: pre-line;
+  line-height: 1.55;
 }
 
 .family-address {
@@ -815,10 +817,34 @@ body {
 }
 
 @media (max-width: 460px) {
-  .families-grid,
+  .page-shell {
+    padding: 14px 12px 64px;
+  }
+  .card {
+    padding: 22px 14px;
+  }
   .form-row,
   .qr-grid {
     grid-template-columns: 1fr;
+  }
+  .families-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .family-box {
+    padding: 12px 8px;
+  }
+  .family-label {
+    font-size: 11px;
+  }
+  .family-parents {
+    font-size: 12px;
+  }
+  .family-address {
+    font-size: 11.5px;
+  }
+  .couple-announce .big-pair {
+    font-size: 19px;
   }
   .hero-title {
     font-size: 32px;
