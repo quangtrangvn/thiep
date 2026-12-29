@@ -1,10 +1,3 @@
-/**
- * =========================================================================
- * CẤU HÌNH THIỆP ĐÁM HỎI (LỄ ĐÍNH HÔN / LỄ ĂN HỎI)
- * Bạn chỉ cần sửa thông tin trong file này rồi đẩy lên GitHub.
- * Cloudflare Pages sẽ tự động cập nhật trong ~1 phút.
- * =========================================================================
- */
 window.INVITATION_DATA = {
   // 1. THÔNG TIN CHUNG
   eventTitle: "Lễ Đính Hôn",
