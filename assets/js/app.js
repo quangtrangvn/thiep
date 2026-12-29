@@ -229,7 +229,7 @@
 
     const ctx = canvas.getContext("2d");
     const colors = ["#b88a44", "#e5cfa3", "#7a1c1c", "#d9b471"];
-    const particles = Array.from({ length: 38 }, () => ({
+    const particles = Array.from({ length: 36 }, () => ({
       x: canvas.width * (0.25 + Math.random() * 0.5),
       y: canvas.height * 0.58,
       vx: (Math.random() - 0.5) * 5.2,
@@ -270,9 +270,6 @@
     $("heroTitle").textContent = data.eventTitle;
     $("heroGroom").textContent = data.groom.shortName;
     $("heroBride").textContent = data.bride.shortName;
-    $("heroDayTime").textContent = data.dayOfWeek + ", " + data.timeText;
-    $("heroSolarDate").textContent = data.solarDateText;
-    $("heroLunarDate").textContent = data.lunarDateText;
     $("heroQuote").textContent = "“" + data.quote + "”";
 
     const guestName = getGuestFromUrl();
@@ -298,31 +295,142 @@
       coverWrap.appendChild(createPlaceholderNode("Ảnh bìa cặp đôi", "Thêm ảnh vào assets/images/cover.webp"));
     }
 
+    // Ba mẹ 2 bên (tách 2 dòng Ông / Bà)
     renderParentLines("groomParents", data.groom.father, data.groom.mother);
     $("groomAddr").textContent = data.groom.address;
     renderParentLines("brideParents", data.bride.father, data.bride.mother);
     $("brideAddr").textContent = data.bride.address;
 
-    const pairEl = $("announcePair");
-    pairEl.innerHTML = "";
-    const gSpan = document.createElement("span");
-    gSpan.textContent = data.groom.fullName;
-    const heart = document.createElement("span");
-    heart.className = "heart-beat";
-    heart.textContent = "♥";
-    const bSpan = document.createElement("span");
-    bSpan.textContent = data.bride.fullName;
-    pairEl.appendChild(gSpan);
-    pairEl.appendChild(heart);
-    pairEl.appendChild(bSpan);
-
+    $("announceGroom").textContent = data.groom.fullName;
+    $("announceBride").textContent = data.bride.fullName;
     $("announceRoles").textContent = [data.groom.role, data.bride.role].filter(Boolean).join("  •  ");
 
+    // Cụm ngày giờ kiểu tạp chí
+    const d = new Date(data.dateISO);
+    if (!isNaN(d.getTime())) {
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      $("refWeekday").textContent = (data.dayOfWeek || "").toUpperCase();
+      $("refDayNum").textContent = dd;
+      $("refMonthText").textContent = "THÁNG " + mm;
+      $("refYearText").textContent = "NĂM " + yyyy;
+    }
+    $("ceremonyVenueLead").textContent = (data.eventTitle + " ĐƯỢC CỬ HÀNH TẠI " + data.venue.name).toUpperCase();
+    $("ceremonyTimeLine").textContent = "VÀO LÚC " + data.timeText;
+    $("refLunarText").textContent = "(" + data.lunarDateText + ")";
+
+    // Địa điểm
     $("venueName").textContent = data.venue.name;
     $("venueAddr").textContent = data.venue.address;
     $("mapsLink").href = data.venue.mapsUrl;
     $("copyAddrBtn").addEventListener("click", () => {
       copyText(data.venue.address, "Đã sao chép địa chỉ tổ chức!");
+    });
+  }
+
+  function renderCalendar() {
+    const grid = $("calendarGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    const d = new Date(data.dateISO);
+    if (isNaN(d.getTime())) return;
+
+    const year = d.getFullYear();
+    const month = d.getMonth();
+    const targetDay = d.getDate();
+
+    const firstDay = new Date(year, month, 1);
+    // Đổi sang tuần bắt đầu từ Thứ 2 (T2=0 ... CN=6)
+    const startOffset = (firstDay.getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < startOffset; i++) {
+      const empty = document.createElement("span");
+      empty.className = "ref-cal-cell is-empty";
+      grid.appendChild(empty);
+    }
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    for (let day = 1; day <= daysInMonth; day++) {
+      const cell = document.createElement("span");
+      cell.className = "ref-cal-cell" + (day === targetDay ? " is-target" : "");
+
+      if (day === targetDay) {
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 36 34");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("class", "ref-cal-heart");
+        svg.setAttribute("aria-hidden", "true");
+
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute(
+          "d",
+          "M18 31.2C18 31.2 3.5 22.1 3.5 11.4C3.5 6.8 7.1 3.3 11.4 3.3C14.2 3.3 16.6 4.8 18 7.1C19.4 4.8 21.8 3.3 24.6 3.3C28.9 3.3 32.5 6.8 32.5 11.4C32.5 22.1 18 31.2 18 31.2Z"
+        );
+        path.setAttribute("stroke", "#e5cfa3");
+        path.setAttribute("stroke-width", "1.6");
+        path.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(path);
+        cell.appendChild(svg);
+      }
+
+      const num = document.createElement("span");
+      num.className = "ref-cal-num";
+      num.textContent = String(day);
+      cell.appendChild(num);
+
+      grid.appendChild(cell);
+    }
+  }
+
+  function initAddToCalendar() {
+    const btn = $("addToCalendarBtn");
+    if (!btn) return;
+
+    btn.addEventListener("click", () => {
+      const start = new Date(data.dateISO);
+      if (isNaN(start.getTime())) {
+        showToast("Ngày giờ chưa hợp lệ trong data.js");
+        return;
+      }
+      const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+      const pad = (n) => String(n).padStart(2, "0");
+      const toICS = (dt) =>
+        dt.getUTCFullYear() +
+        pad(dt.getUTCMonth() + 1) +
+        pad(dt.getUTCDate()) +
+        "T" +
+        pad(dt.getUTCHours()) +
+        pad(dt.getUTCMinutes()) +
+        "00Z";
+
+      const title = data.eventTitle + " - " + data.groom.shortName + " & " + data.bride.shortName;
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Thiep Dinh Hon//VN",
+        "BEGIN:VEVENT",
+        "DTSTART:" + toICS(start),
+        "DTEND:" + toICS(end),
+        "SUMMARY:" + title,
+        "LOCATION:" + data.venue.address,
+        "DESCRIPTION:Google Maps: " + data.venue.mapsUrl,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "le-dinh-hon.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Đã tải lịch nhắc — mở file để lưu vào điện thoại!");
     });
   }
 
@@ -458,7 +566,7 @@
       $("cdHours").textContent = String(hours).padStart(2, "0");
       $("cdMins").textContent = String(mins).padStart(2, "0");
       $("cdSecs").textContent = String(secs).padStart(2, "0");
-      $("countdownStatus").textContent = "Cùng đếm ngược tới ngày vui của hai gia đình";
+      $("countdownStatus").textContent = "";
     }
 
     tick();
@@ -698,6 +806,8 @@
 
   initMusic();
   renderHeroAndInfo();
+  renderCalendar();
+  initAddToCalendar();
   initIntroOverlay();
   renderSchedule();
   renderGallery();
