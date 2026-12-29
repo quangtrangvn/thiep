@@ -1,12 +1,11 @@
 /* =========================================================================
-   THIỆP ĐÁM HỎI ONLINE — Tông Đỏ Đô, Kem Ngà & Vàng Đồng
-   Mobile-first, tối ưu hiển thị trong Zalo / Messenger / Safari / Chrome
+   THIỆP ĐÁM HỎI ONLINE — Tông Đỏ Đô, Kem Ngà & Vàng Đồng (Tinh tế, sang trọng)
    ========================================================================= */
 
 :root {
   --crimson: #7a1c1c;
-  --crimson-dark: #591212;
-  --crimson-soft: #9c2b2b;
+  --crimson-dark: #541111;
+  --crimson-deep: #3f0b0b;
   --ivory: #fbf7f0;
   --cream: #f3eadc;
   --card-bg: #ffffff;
@@ -37,8 +36,188 @@ body {
   overflow-x: hidden;
 }
 
+body.intro-locked {
+  overflow: hidden;
+}
+
 .font-serif {
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* MÀN HÌNH BÌA MỞ THIỆP */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle at center, var(--crimson) 0%, var(--crimson-dark) 62%, var(--crimson-deep) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay.opened {
+  opacity: 0;
+  transform: translateY(-18px) scale(1.015);
+  pointer-events: none;
+}
+
+.intro-frame {
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 26px 34px;
+  text-align: center;
+  color: #fffaf2;
+  border: 1px solid rgba(229, 207, 163, 0.55);
+  border-radius: 18px;
+  position: relative;
+  background: rgba(63, 11, 11, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.intro-frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(229, 207, 163, 0.28);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.intro-seal {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold-light);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.intro-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.intro-title {
+  margin: 8px 0 6px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.intro-names {
+  margin: 4px 0 12px;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.intro-guest {
+  display: none;
+  margin: 0 auto 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.1);
+  border: 1px solid rgba(229, 207, 163, 0.4);
+  font-size: 13.5px;
+  color: #fff8eb;
+}
+
+.intro-guest.visible {
+  display: inline-block;
+}
+
+.intro-date {
+  margin: 0 0 24px;
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 248, 235, 0.85);
+}
+
+.intro-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 34px;
+  border-radius: 999px;
+  background: transparent;
+  color: #fffaf2;
+  border: 1.5px solid var(--gold-light);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.intro-open-btn:hover {
+  background: var(--gold-light);
+  color: var(--crimson-deep);
+  transform: translateY(-1px);
+}
+
+/* LỚP NHŨ VÀNG SIÊU MẢNH Ở NỀN */
+.shimmer-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.shimmer-dot {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 207, 163, 0.9) 0%, rgba(184, 138, 68, 0.2) 70%, transparent 100%);
+  opacity: 0;
+  animation-name: driftGold;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes driftGold {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(24px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+/* HIỆU ỨNG HIỆN DẦN KHI CUỘN (SCROLL REVEAL) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .page-shell {
@@ -46,6 +225,7 @@ body {
   margin: 0 auto;
   padding: 18px 16px 64px;
   position: relative;
+  z-index: 2;
 }
 
 /* Nút nhạc nền cố định góc phải */
@@ -83,7 +263,7 @@ body {
 }
 
 .music-fab.playing .music-icon {
-  animation: spinSlow 5s linear infinite;
+  animation: spinSlow 6s linear infinite;
 }
 
 @keyframes spinSlow {
@@ -309,7 +489,6 @@ body {
   font-weight: 600;
   margin: 0 0 6px;
   color: var(--ink);
-  white-space: pre-line;
   line-height: 1.55;
 }
 
@@ -336,6 +515,18 @@ body {
   font-weight: 700;
   color: var(--crimson);
   margin: 10px 0 4px;
+}
+
+.heart-beat {
+  display: inline-block;
+  margin: 0 6px;
+  color: var(--gold);
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 1; }
 }
 
 /* Đếm ngược */
@@ -481,7 +672,9 @@ body {
   text-decoration: none;
   cursor: pointer;
   border: none;
-  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   font-family: inherit;
 }
 
@@ -496,6 +689,7 @@ body {
 
 .btn-primary:hover {
   background: var(--crimson-dark);
+  box-shadow: 0 6px 16px rgba(122, 28, 28, 0.22);
 }
 
 .btn-outline {
@@ -538,11 +732,12 @@ body {
   padding: 0;
   display: block;
   width: 100%;
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .gallery-item:hover {
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(72, 24, 24, 0.12);
 }
 
 .gallery-item img {
@@ -550,6 +745,11 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
 }
 
 .photo-placeholder {
@@ -679,7 +879,7 @@ body {
   color: var(--ink);
 }
 
-/* QR Mừng cưới (tùy chọn) */
+/* QR Mừng (tùy chọn) */
 .qr-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -854,5 +1054,20 @@ body {
   }
   .countdown-num {
     font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-layer {
+    display: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .heart-beat,
+  .music-fab.playing .music-icon {
+    animation: none;
   }
 }
