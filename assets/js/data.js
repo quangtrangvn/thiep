@@ -1,65 +1,70 @@
 window.INVITATION_DATA = {
   // 1. THÔNG TIN CHUNG
   eventTitle: "Lễ Đính Hôn",
-  eventSubtitle: "Trân trọng báo tin và kính mời",
+  eventInfoHeading: "THÔNG TIN LỄ ĐÍNH HÔN",
+  partyHeading: "THÔNG TIN BUỔI LỄ",
+  eventSubtitle: "Save The Date",
   quote: "Trăm năm tình viên mãn, bạc đầu nghĩa phu thê.",
 
   // 2. THÔNG TIN HAI GIA ĐÌNH
-  // Nhà trai: sau này có tên bố mẹ bạn vào sửa 2 dòng father / mother bên dưới
   groom: {
     shortName: "Thành Lợi",
     fullName: "Nguyễn Hữu Thành Lợi",
-    role: "Trưởng nam",
-    father: "Ông [Bổ sung sau]",
-    mother: "Bà [Bổ sung sau]",
+    role: "TRƯỞNG NAM",
+    father: "[Bổ sung sau]",
+    mother: "[Bổ sung sau]",
     address: "Thôn Lộc An 4, xã Bảo Lâm 2, tỉnh Lâm Đồng"
   },
-  // Nhà gái
   bride: {
     shortName: "Thúy Vy",
     fullName: "Nguyễn Thúy Vy",
-    role: "Trưởng nữ",
-    father: "Ông Nguyễn Trung Tâm",
-    mother: "Bà Nguyễn Thị Kim Liên",
+    role: "TRƯỞNG NỮ",
+    father: "Nguyễn Trung Tâm",
+    mother: "Nguyễn Thị Kim Liên",
     address: "Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng"
   },
 
-  // 3. THỜI GIAN TỔ CHỨC (Sửa lại giờ 09:00 nếu khác)
+  // 3. THỜI GIAN TỔ CHỨC (Sửa giờ nếu khác)
   dateISO: "2027-01-17T09:00:00+07:00",
-  dayOfWeek: "Chủ Nhật",
+  dayOfWeek: "CHỦ NHẬT",
   timeText: "09:00",
+  welcomeTime: "08:30",
+  ceremonyTime: "09:00",
   solarDateText: "17 / 01 / 2027",
-  lunarDateText: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
+  lunarDateText: "TỨC NGÀY 10 THÁNG 12 NĂM BÍNH NGỌ",
 
   // 4. ĐỊA ĐIỂM TỔ CHỨC (Tư gia nhà gái)
   venue: {
-    name: "Tư gia nhà gái",
+    name: "TƯ GIA NHÀ GÁI",
     address: "Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng",
     mapsUrl: "https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA"
   },
 
-  // 5. LỊCH TRÌNH BUỔI LỄ
+  // 5. DRESS CODE (Tông màu gợi ý trang phục)
+  dressCode: {
+    enabled: true,
+    title: "DRESS CODE",
+    subtitle: "Trang phục dự lễ",
+    colors: [
+      { hex: "#4f1014", label: "Đỏ đô" },
+      { hex: "#8e3a46", label: "Đỏ rượu" },
+      { hex: "#c89f43", label: "Vàng đồng" },
+      { hex: "#ece5d8", label: "Kem ngà" }
+    ]
+  },
+
+  // 6. LỊCH TRÌNH BUỔI LỄ
   schedule: [
-    {
-      time: "08:30",
-      title: "Đón tiếp phái đoàn nhà trai",
-      desc: "Hai gia đình gặp mặt, trao tráp lễ tại tư gia nhà gái."
-    },
-    {
-      time: "09:00",
-      title: "Nghi lễ Gia tiên & Trao nhẫn đính hôn",
-      desc: "Thắp hương gia tiên, ra mắt họ hàng hai bên và trao lễ vật."
-    },
-    {
-      time: "11:00",
-      title: "Tiệc thân mật",
-      desc: "Cùng chung vui bữa cơm thân mật cùng gia đình và bạn bè."
-    }
+    { time: "08:30", title: "Đón tiếp phái đoàn nhà trai" },
+    { time: "09:00", title: "Nghi lễ Gia tiên" },
+    { time: "09:30", title: "Trao nhẫn & ra mắt họ hàng" },
+    { time: "10:15", title: "Chụp ảnh lưu niệm" },
+    { time: "11:00", title: "Tiệc thân mật cùng gia đình" }
   ],
 
-  // 6. HÌNH ẢNH (Bổ sung sau vào assets/images/)
+  // 7. HÌNH ẢNH (Bạn gửi ảnh sau rồi bỏ vào assets/images/ và điền đường dẫn)
   photos: {
-    cover: "",
+    cover: "", // Ví dụ: "assets/images/cover.webp"
     gallery: [
       { src: "", caption: "Khoảnh khắc bên nhau", hint: "assets/images/album-1.webp" },
       { src: "", caption: "Ngày chung đôi", hint: "assets/images/album-2.webp" },
@@ -68,25 +73,17 @@ window.INVITATION_DATA = {
     ]
   },
 
-  // 7. NHẠC NỀN
+  // 8. NHẠC NỀN
   music: {
     enabled: true,
-    src: "",
+    src: "", // Ví dụ: "assets/audio/bg-music.mp3"
     title: "Nhạc nền lễ đính hôn"
   },
 
-  // 8. KẾT NỐI GOOGLE SHEETS (Lưu RSVP & Lời chúc)
+  // 9. KẾT NỐI GOOGLE SHEETS (Lưu RSVP & Lời chúc)
   rsvp: {
     enabled: true,
     scriptUrl: ""
-  },
-
-  // 9. MÃ QR MỪNG (Mặc định tắt cho đám hỏi)
-  giftQR: {
-    enabled: false,
-    title: "Hộp quà chúc phúc",
-    subtitle: "Sự hiện diện của quý khách là niềm vinh hạnh lớn nhất của gia đình.",
-    accounts: []
   },
 
   // 10. NÚT TẠO LINK MỜI KHÁCH (?guest=...) Ở CHÂN TRANG
@@ -96,8 +93,7 @@ window.INVITATION_DATA = {
     {
       name: "Gia đình & Bạn bè",
       attendance: "Tham dự",
-      message: "Chúc Thành Lợi và Thúy Vy có một lễ đính hôn thật ấm cúng và viên mãn!",
-      createdAt: "Mẫu hiển thị"
+      message: "Chúc Thành Lợi và Thúy Vy có một lễ đính hôn thật ấm cúng và viên mãn!"
     }
   ]
 };

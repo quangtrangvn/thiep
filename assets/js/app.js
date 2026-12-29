@@ -5,8 +5,7 @@
   if (!data) return;
 
   const $ = (id) => document.getElementById(id);
-  const STORAGE_KEY = "thiep_dam_hoi_wishes_v1";
-
+  const STORAGE_KEY = "thiep_dam_hoi_wishes_v2";
   let countdownTimer = null;
   let toastTimer = null;
   let audioEl = null;
@@ -18,9 +17,7 @@
     toast.textContent = msg;
     toast.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 2800);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
   }
 
   function copyText(text, successMsg) {
@@ -45,64 +42,9 @@
       document.execCommand("copy");
       showToast(successMsg);
     } catch (_) {
-      showToast("Không thể sao chép tự động, bạn hãy bôi đen và copy nhé.");
+      showToast("Hãy bôi đen và copy thủ công nhé.");
     }
     document.body.removeChild(ta);
-  }
-
-  function renderParentLines(elId, father, mother) {
-    const el = $(elId);
-    if (!el) return;
-    el.innerHTML = "";
-    [father, mother].filter(Boolean).forEach((line) => {
-      const div = document.createElement("div");
-      div.textContent = line;
-      el.appendChild(div);
-    });
-  }
-
-  function createPlaceholderNode(title, hint) {
-    const wrap = document.createElement("div");
-    wrap.className = "photo-placeholder";
-
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.6");
-
-    const rect = document.createElementNS(svgNS, "rect");
-    rect.setAttribute("x", "3");
-    rect.setAttribute("y", "5");
-    rect.setAttribute("width", "18");
-    rect.setAttribute("height", "14");
-    rect.setAttribute("rx", "2");
-
-    const circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", "8.5");
-    circle.setAttribute("cy", "10");
-    circle.setAttribute("r", "1.5");
-
-    const path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", "M21 15l-4.5-4.5L9 18");
-
-    svg.appendChild(rect);
-    svg.appendChild(circle);
-    svg.appendChild(path);
-
-    const t = document.createElement("span");
-    t.className = "ph-title";
-    t.textContent = title;
-
-    const h = document.createElement("span");
-    h.className = "ph-hint";
-    h.textContent = hint || "Bổ sung ảnh sau trong data.js";
-
-    wrap.appendChild(svg);
-    wrap.appendChild(t);
-    wrap.appendChild(h);
-    return wrap;
   }
 
   function getGuestFromUrl() {
@@ -116,9 +58,7 @@
     if (!overlay || overlay.classList.contains("opened")) return;
     overlay.classList.add("opened");
     document.body.classList.remove("intro-locked");
-    document.body.classList.add("is-opened");
     celebrateGoldDust();
-
     setTimeout(() => {
       overlay.style.display = "none";
     }, 850);
@@ -133,86 +73,50 @@
   }
   window.__openInvite = openInvite;
 
-  function initIntroOverlay() {
+  function initIntro() {
     const overlay = $("introOverlay");
-    const openBtn = $("openInviteBtn");
-    if (!overlay || !openBtn) return;
-
+    if (!overlay) return;
     $("introTitle").textContent = data.eventTitle;
     $("introNames").textContent = data.groom.shortName + "  &  " + data.bride.shortName;
     $("introDate").textContent = data.solarDateText;
-
-    const guestName = getGuestFromUrl();
-    if (guestName) {
-      $("introGuest").textContent = "Kính mời: " + guestName;
+    const guest = getGuestFromUrl();
+    if (guest) {
+      $("introGuest").textContent = "Kính mời: " + guest;
       $("introGuest").classList.add("visible");
     }
-
     document.body.classList.add("intro-locked");
-    openBtn.addEventListener("click", openInvite);
   }
 
-  function initFallingPetals() {
-    const layer = $("shimmerLayer");
+  function initPetals() {
+    const layer = $("petalLayer");
     if (!layer) return;
     layer.innerHTML = "";
-
     const colors = [
-      "rgba(156, 43, 43, 0.55)",
-      "rgba(184, 138, 68, 0.62)",
-      "rgba(229, 207, 163, 0.72)",
-      "rgba(122, 28, 28, 0.45)"
+      "rgba(116, 26, 26, 0.45)",
+      "rgba(198, 159, 73, 0.55)",
+      "rgba(229, 207, 163, 0.7)",
+      "rgba(142, 58, 70, 0.4)"
     ];
-
-    const count = 16;
     const svgNS = "http://www.w3.org/2000/svg";
-
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < 14; i++) {
       const wrap = document.createElement("span");
       wrap.className = "petal-fall";
       const size = 10 + Math.random() * 8;
       wrap.style.width = size.toFixed(0) + "px";
       wrap.style.height = (size * 1.25).toFixed(0) + "px";
       wrap.style.left = (Math.random() * 96).toFixed(1) + "%";
-      wrap.style.animationDuration = (9 + Math.random() * 7).toFixed(1) + "s";
+      wrap.style.animationDuration = (10 + Math.random() * 7).toFixed(1) + "s";
       wrap.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
 
       const svg = document.createElementNS(svgNS, "svg");
       svg.setAttribute("viewBox", "0 0 24 30");
-      svg.style.animationDuration = (4 + Math.random() * 4).toFixed(1) + "s";
-
       const path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", "M12 1C18 8 23 15 19 23C16.5 27.5 12 29 12 29C12 29 7.5 27.5 5 23C1 15 6 8 12 1Z");
       path.setAttribute("fill", colors[i % colors.length]);
-
       svg.appendChild(path);
       wrap.appendChild(svg);
       layer.appendChild(wrap);
     }
-  }
-
-  function initScrollReveal() {
-    const nodes = document.querySelectorAll(".reveal");
-    if (!nodes.length) return;
-
-    if (!("IntersectionObserver" in window)) {
-      nodes.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
-    );
-
-    nodes.forEach((el) => observer.observe(el));
   }
 
   function celebrateGoldDust() {
@@ -222,20 +126,19 @@
     canvas.style.width = "100%";
     canvas.style.height = "100%";
     canvas.style.pointerEvents = "none";
-    canvas.style.zIndex = "95";
+    canvas.style.zIndex = "110";
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext("2d");
-    const colors = ["#b88a44", "#e5cfa3", "#7a1c1c", "#d9b471"];
-    const particles = Array.from({ length: 36 }, () => ({
+    const colors = ["#c69f49", "#e5cfa3", "#521015", "#8e3a46"];
+    const particles = Array.from({ length: 34 }, () => ({
       x: canvas.width * (0.25 + Math.random() * 0.5),
-      y: canvas.height * 0.58,
-      vx: (Math.random() - 0.5) * 5.2,
-      vy: -(4.5 + Math.random() * 5.5),
-      size: 2.5 + Math.random() * 3.5,
-      alpha: 1,
+      y: canvas.height * 0.56,
+      vx: (Math.random() - 0.5) * 5,
+      vy: -(4.2 + Math.random() * 5),
+      size: 2.4 + Math.random() * 3.2,
       color: colors[Math.floor(Math.random() * colors.length)]
     }));
 
@@ -247,166 +150,263 @@
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.16;
-        p.alpha = Math.max(0, 1 - elapsed / 1400);
-        ctx.globalAlpha = p.alpha;
+        ctx.globalAlpha = Math.max(0, 1 - elapsed / 1350);
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
       });
-      if (elapsed < 1400) {
-        requestAnimationFrame(frame);
-      } else {
-        canvas.remove();
-      }
+      if (elapsed < 1350) requestAnimationFrame(frame);
+      else canvas.remove();
     }
     requestAnimationFrame(frame);
   }
 
-  function renderHeroAndInfo() {
-    document.title = data.eventTitle + " — " + data.groom.shortName + " & " + data.bride.shortName;
+  function initScrollReveal() {
+    const nodes = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+    );
+    nodes.forEach((el) => io.observe(el));
+  }
 
-    $("heroSubtitle").textContent = data.eventSubtitle;
-    $("heroTitle").textContent = data.eventTitle;
+  function renderMain() {
+    document.title = data.eventTitle + " — " + data.groom.shortName + " & " + data.bride.shortName;
     $("heroGroom").textContent = data.groom.shortName;
     $("heroBride").textContent = data.bride.shortName;
-    $("heroQuote").textContent = "“" + data.quote + "”";
 
-    const guestName = getGuestFromUrl();
-    if (guestName) {
-      $("guestNameText").textContent = guestName;
-      $("guestBanner").classList.add("visible");
-      const nameInput = $("rsvpName");
-      if (nameInput && !nameInput.value) nameInput.value = guestName;
+    const guest = getGuestFromUrl();
+    if (guest) {
+      $("guestPill").textContent = "Trân trọng kính mời: " + guest;
+      $("guestPill").classList.add("visible");
+      if ($("rsvpName")) $("rsvpName").value = guest;
     }
 
-    const coverWrap = $("heroCoverWrap");
-    coverWrap.innerHTML = "";
+    // Ảnh cặp đôi trong phong bì
+    const photoWrap = $("envPhotoInner");
     if (data.photos.cover) {
       const img = document.createElement("img");
       img.src = data.photos.cover;
-      img.alt = data.eventTitle + " " + data.groom.shortName + " & " + data.bride.shortName;
-      img.onerror = () => {
-        coverWrap.innerHTML = "";
-        coverWrap.appendChild(createPlaceholderNode("Ảnh bìa cặp đôi", "assets/images/cover.webp"));
-      };
-      coverWrap.appendChild(img);
-    } else {
-      coverWrap.appendChild(createPlaceholderNode("Ảnh bìa cặp đôi", "Thêm ảnh vào assets/images/cover.webp"));
+      img.alt = data.groom.shortName + " & " + data.bride.shortName;
+      photoWrap.innerHTML = "";
+      photoWrap.appendChild(img);
     }
 
-    // Ba mẹ 2 bên (tách 2 dòng Ông / Bà)
-    renderParentLines("groomParents", data.groom.father, data.groom.mother);
+    // Thẻ 1: Thông tin lễ đính hôn
+    $("infoCardHeading").textContent = data.eventInfoHeading;
+    $("groomFather").textContent = data.groom.father;
+    $("groomMother").textContent = data.groom.mother;
     $("groomAddr").textContent = data.groom.address;
-    renderParentLines("brideParents", data.bride.father, data.bride.mother);
+    $("brideFather").textContent = data.bride.father;
+    $("brideMother").textContent = data.bride.mother;
     $("brideAddr").textContent = data.bride.address;
 
     $("announceGroom").textContent = data.groom.fullName;
+    $("announceGroomRole").textContent = data.groom.role;
     $("announceBride").textContent = data.bride.fullName;
-    $("announceRoles").textContent = [data.groom.role, data.bride.role].filter(Boolean).join("  •  ");
+    $("announceBrideRole").textContent = data.bride.role;
 
-    // Cụm ngày giờ kiểu tạp chí
     const d = new Date(data.dateISO);
-    if (!isNaN(d.getTime())) {
-      const dd = String(d.getDate()).padStart(2, "0");
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const yyyy = d.getFullYear();
-      $("refWeekday").textContent = (data.dayOfWeek || "").toUpperCase();
-      $("refDayNum").textContent = dd;
-      $("refMonthText").textContent = "THÁNG " + mm;
-      $("refYearText").textContent = "NĂM " + yyyy;
-    }
-    $("ceremonyVenueLead").textContent = (data.eventTitle + " ĐƯỢC CỬ HÀNH TẠI " + data.venue.name).toUpperCase();
-    $("ceremonyTimeLine").textContent = "VÀO LÚC " + data.timeText;
-    $("refLunarText").textContent = "(" + data.lunarDateText + ")";
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
 
-    // Địa điểm
-    $("venueName").textContent = data.venue.name;
-    $("venueAddr").textContent = data.venue.address;
+    $("infoTime1").textContent = "VÀO LÚC " + data.timeText;
+    $("infoDay1").textContent = data.dayOfWeek;
+    $("infoDateBig1").textContent = dd;
+    $("infoMonth1").textContent = "THÁNG " + mm;
+    $("infoYear1").textContent = yyyy;
+    $("infoLunar1").textContent = "(" + data.lunarDateText + ")";
+
+    // Thẻ 2: Thông tin buổi lễ + lịch
+    $("partyCardHeading").textContent = data.partyHeading;
+    $("infoTime2").textContent = data.welcomeTime || data.timeText;
+    $("infoDay2").textContent = data.dayOfWeek;
+    $("infoDateBig2").textContent = dd;
+    $("infoMonth2").textContent = "THÁNG " + mm;
+    $("infoYear2").textContent = yyyy;
+    $("infoLunar2").textContent = "(" + data.lunarDateText + ")";
+    $("welcomeTimeVal").textContent = data.welcomeTime || data.timeText;
+    $("ceremonyTimeVal").textContent = data.ceremonyTime || data.timeText;
+    $("creamCalTitle").textContent = "Tháng " + mm + " / " + yyyy;
+
+    // Bản đồ & địa chỉ
+    $("mapVenueTitle").textContent = data.venue.name;
+    $("mapVenueAddr").textContent = data.venue.address;
     $("mapsLink").href = data.venue.mapsUrl;
     $("copyAddrBtn").addEventListener("click", () => {
       copyText(data.venue.address, "Đã sao chép địa chỉ tổ chức!");
     });
+
+    // Dress code
+    if (data.dressCode && data.dressCode.enabled) {
+      $("dressTitle").textContent = data.dressCode.title;
+      $("dressSub").textContent = data.dressCode.subtitle;
+      const row = $("swatchRow");
+      row.innerHTML = "";
+      data.dressCode.colors.forEach((c) => {
+        const dot = document.createElement("span");
+        dot.className = "swatch-dot";
+        dot.style.backgroundColor = c.hex;
+        dot.title = c.label;
+        row.appendChild(dot);
+      });
+    } else {
+      $("dressWrap").style.display = "none";
+    }
   }
 
   function renderCalendar() {
-    const grid = $("calendarGrid");
+    const grid = $("creamCalGrid");
     if (!grid) return;
     grid.innerHTML = "";
-
     const d = new Date(data.dateISO);
-    if (isNaN(d.getTime())) return;
-
     const year = d.getFullYear();
     const month = d.getMonth();
     const targetDay = d.getDate();
 
     const firstDay = new Date(year, month, 1);
-    // Đổi sang tuần bắt đầu từ Thứ 2 (T2=0 ... CN=6)
     const startOffset = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
     for (let i = 0; i < startOffset; i++) {
       const empty = document.createElement("span");
-      empty.className = "ref-cal-cell is-empty";
+      empty.className = "cream-cal-cell";
       grid.appendChild(empty);
     }
 
     const svgNS = "http://www.w3.org/2000/svg";
     for (let day = 1; day <= daysInMonth; day++) {
       const cell = document.createElement("span");
-      cell.className = "ref-cal-cell" + (day === targetDay ? " is-target" : "");
+      cell.className = "cream-cal-cell" + (day === targetDay ? " is-target" : "");
 
       if (day === targetDay) {
         const svg = document.createElementNS(svgNS, "svg");
-        svg.setAttribute("viewBox", "0 0 36 34");
-        svg.setAttribute("fill", "none");
-        svg.setAttribute("class", "ref-cal-heart");
-        svg.setAttribute("aria-hidden", "true");
-
+        svg.setAttribute("viewBox", "0 0 32 30");
+        svg.setAttribute("class", "cream-cal-heart");
         const path = document.createElementNS(svgNS, "path");
-        path.setAttribute(
-          "d",
-          "M18 31.2C18 31.2 3.5 22.1 3.5 11.4C3.5 6.8 7.1 3.3 11.4 3.3C14.2 3.3 16.6 4.8 18 7.1C19.4 4.8 21.8 3.3 24.6 3.3C28.9 3.3 32.5 6.8 32.5 11.4C32.5 22.1 18 31.2 18 31.2Z"
-        );
-        path.setAttribute("stroke", "#e5cfa3");
-        path.setAttribute("stroke-width", "1.6");
-        path.setAttribute("stroke-linejoin", "round");
+        path.setAttribute("d", "M16 28.2C16 28.2 2.4 19.6 2.4 10.2C2.4 5.9 5.7 2.8 9.6 2.8C12.2 2.8 14.5 4.2 16 6.4C17.5 4.2 19.8 2.8 22.4 2.8C26.3 2.8 29.6 5.9 29.6 10.2C29.6 19.6 16 28.2 16 28.2Z");
+        path.setAttribute("fill", "#521015");
         svg.appendChild(path);
         cell.appendChild(svg);
       }
 
       const num = document.createElement("span");
-      num.className = "ref-cal-num";
+      num.className = "cream-cal-num";
       num.textContent = String(day);
       cell.appendChild(num);
-
       grid.appendChild(cell);
     }
   }
 
-  function initAddToCalendar() {
-    const btn = $("addToCalendarBtn");
-    if (!btn) return;
+  function renderTimeline() {
+    const wrap = $("centerTimeline");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    data.schedule.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "ct-row";
 
-    btn.addEventListener("click", () => {
-      const start = new Date(data.dateISO);
-      if (isNaN(start.getTime())) {
-        showToast("Ngày giờ chưa hợp lệ trong data.js");
+      const t = document.createElement("div");
+      t.className = "ct-time";
+      t.textContent = item.time;
+
+      const dot = document.createElement("span");
+      dot.className = "ct-dot";
+
+      const title = document.createElement("div");
+      title.className = "ct-title";
+      title.textContent = item.title;
+
+      row.appendChild(t);
+      row.appendChild(dot);
+      row.appendChild(title);
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderGallery() {
+    const grid = $("galleryGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    data.photos.gallery.forEach((photo, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gallery-item";
+      if (photo.src) {
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = photo.caption || "Ảnh " + (idx + 1);
+        img.loading = "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", () => {
+          $("lightboxImg").src = photo.src;
+          $("lightboxCaption").textContent = photo.caption || "";
+          $("lightboxModal").classList.add("open");
+        });
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "photo-placeholder";
+        const t = document.createElement("span");
+        t.className = "ph-title";
+        t.textContent = photo.caption || "Ảnh " + (idx + 1);
+        const h = document.createElement("span");
+        h.className = "ph-hint";
+        h.textContent = photo.hint || "assets/images/";
+        ph.appendChild(t);
+        ph.appendChild(h);
+        btn.appendChild(ph);
+        btn.addEventListener("click", () => {
+          showToast("Thêm ảnh vào " + (photo.hint || "assets/images/") + " rồi cập nhật data.js nhé.");
+        });
+      }
+      grid.appendChild(btn);
+    });
+  }
+
+  function startCountdown() {
+    if (countdownTimer) clearInterval(countdownTimer);
+    const target = new Date(data.dateISO).getTime();
+
+    function tick() {
+      const diff = target - Date.now();
+      const out = $("countdownLine");
+      if (isNaN(target) || !out) return;
+      if (diff <= 0) {
+        out.textContent = "Buổi lễ đã diễn ra — Cảm ơn quý khách!";
+        clearInterval(countdownTimer);
         return;
       }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      out.textContent = d + " ngày " + h + " giờ " + m + " phút " + s + " giây";
+    }
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+  }
+
+  function initAddToCalendar() {
+    $("addToCalendarBtn").addEventListener("click", () => {
+      const start = new Date(data.dateISO);
       const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
       const pad = (n) => String(n).padStart(2, "0");
       const toICS = (dt) =>
-        dt.getUTCFullYear() +
-        pad(dt.getUTCMonth() + 1) +
-        pad(dt.getUTCDate()) +
-        "T" +
-        pad(dt.getUTCHours()) +
-        pad(dt.getUTCMinutes()) +
-        "00Z";
-
-      const title = data.eventTitle + " - " + data.groom.shortName + " & " + data.bride.shortName;
+        dt.getUTCFullYear() + pad(dt.getUTCMonth() + 1) + pad(dt.getUTCDate()) + "T" +
+        pad(dt.getUTCHours()) + pad(dt.getUTCMinutes()) + "00Z";
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -414,13 +414,12 @@
         "BEGIN:VEVENT",
         "DTSTART:" + toICS(start),
         "DTEND:" + toICS(end),
-        "SUMMARY:" + title,
+        "SUMMARY:" + data.eventTitle + " - " + data.groom.shortName + " & " + data.bride.shortName,
         "LOCATION:" + data.venue.address,
         "DESCRIPTION:Google Maps: " + data.venue.mapsUrl,
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
-
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -434,249 +433,76 @@
     });
   }
 
-  function renderSchedule() {
-    const list = $("scheduleList");
-    list.innerHTML = "";
-    data.schedule.forEach((item) => {
-      const li = document.createElement("li");
-      li.className = "timeline-item";
-
-      const dot = document.createElement("span");
-      dot.className = "timeline-dot";
-
-      const time = document.createElement("span");
-      time.className = "timeline-time";
-      time.textContent = item.time;
-
-      const title = document.createElement("h3");
-      title.className = "timeline-title";
-      title.textContent = item.title;
-
-      const desc = document.createElement("p");
-      desc.className = "timeline-desc";
-      desc.textContent = item.desc;
-
-      li.appendChild(dot);
-      li.appendChild(time);
-      li.appendChild(title);
-      li.appendChild(desc);
-      list.appendChild(li);
-    });
-  }
-
-  function renderGallery() {
-    const grid = $("galleryGrid");
-    grid.innerHTML = "";
-    data.photos.gallery.forEach((photo, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "gallery-item";
-      btn.setAttribute("aria-label", photo.caption || "Ảnh " + (idx + 1));
-
-      if (photo.src) {
-        const img = document.createElement("img");
-        img.src = photo.src;
-        img.alt = photo.caption || "Ảnh kỷ niệm";
-        img.loading = "lazy";
-        img.onerror = () => {
-          btn.innerHTML = "";
-          btn.appendChild(createPlaceholderNode(photo.caption || "Ảnh " + (idx + 1), photo.hint));
-        };
-        btn.appendChild(img);
-        btn.addEventListener("click", () => openLightbox(photo.src, photo.caption));
-      } else {
-        btn.appendChild(createPlaceholderNode(photo.caption || "Ảnh " + (idx + 1), photo.hint));
-        btn.addEventListener("click", () => {
-          showToast("Chưa có ảnh thật — bạn thêm ảnh vào " + (photo.hint || "assets/images/") + " rồi cập nhật data.js.");
-        });
-      }
-      grid.appendChild(btn);
-    });
-  }
-
-  function openLightbox(src, caption) {
-    $("lightboxImg").src = src;
-    $("lightboxCaption").textContent = caption || "";
-    $("lightboxModal").classList.add("open");
-  }
-
-  function initModals() {
-    const closeModal = (id) => $(id).classList.remove("open");
-    $("closeLightboxBtn").addEventListener("click", () => closeModal("lightboxModal"));
-    $("lightboxModal").addEventListener("click", (e) => {
-      if (e.target.id === "lightboxModal") closeModal("lightboxModal");
-    });
-
-    if (!data.showLinkBuilder) {
-      $("openLinkBuilderBtn").style.display = "none";
-      return;
-    }
-
-    $("openLinkBuilderBtn").addEventListener("click", () => {
-      $("linkBuilderModal").classList.add("open");
-      updateGeneratedLink();
-    });
-    $("closeLinkBuilderBtn").addEventListener("click", () => closeModal("linkBuilderModal"));
-    $("linkBuilderModal").addEventListener("click", (e) => {
-      if (e.target.id === "linkBuilderModal") closeModal("linkBuilderModal");
-    });
-
-    const guestInput = $("builderGuestInput");
-    function updateGeneratedLink() {
-      const raw = (guestInput.value || "").trim();
-      const base = window.location.origin === "null"
-        ? "https://tenmiencuaban.id.vn/"
-        : window.location.origin + window.location.pathname;
-      const slug = raw ? encodeURIComponent(raw.replace(/\s+/g, "-")) : "";
-      $("generatedLinkOut").value = slug ? base + "?guest=" + slug : base;
-    }
-
-    guestInput.addEventListener("input", updateGeneratedLink);
-    $("copyGeneratedLinkBtn").addEventListener("click", () => {
-      copyText($("generatedLinkOut").value, "Đã sao chép đường dẫn mời khách!");
-    });
-  }
-
-  function startCountdown() {
-    if (countdownTimer) clearInterval(countdownTimer);
-    const target = new Date(data.dateISO).getTime();
-
-    function tick() {
-      const now = Date.now();
-      const diff = target - now;
-      if (isNaN(target)) {
-        $("countdownStatus").textContent = "Hãy kiểm tra lại định dạng dateISO trong data.js.";
-        return;
-      }
-      if (diff <= 0) {
-        $("cdDays").textContent = "00";
-        $("cdHours").textContent = "00";
-        $("cdMins").textContent = "00";
-        $("cdSecs").textContent = "00";
-        $("countdownStatus").textContent = "Buổi lễ đã diễn ra. Cảm ơn quý khách đã chung vui!";
-        clearInterval(countdownTimer);
-        return;
-      }
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-
-      $("cdDays").textContent = String(days).padStart(2, "0");
-      $("cdHours").textContent = String(hours).padStart(2, "0");
-      $("cdMins").textContent = String(mins).padStart(2, "0");
-      $("cdSecs").textContent = String(secs).padStart(2, "0");
-      $("countdownStatus").textContent = "";
-    }
-
-    tick();
-    countdownTimer = setInterval(tick, 1000);
-  }
-
-  function loadLocalWishes() {
+  function loadWishes() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length) return parsed;
       }
     } catch (_) {}
     return data.initialWishes.slice();
   }
 
-  function saveLocalWishes(list) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 40)));
-    } catch (_) {}
-  }
-
   function renderWishes(list) {
-    const container = $("wishesList");
-    container.innerHTML = "";
-    if (!list.length) {
-      const empty = document.createElement("p");
-      empty.className = "countdown-status";
-      empty.textContent = "Hãy là người đầu tiên gửi lời chúc đến hai bạn.";
-      container.appendChild(empty);
-      return;
-    }
-
+    const box = $("wishesList");
+    box.innerHTML = "";
     list.forEach((w) => {
       const item = document.createElement("div");
       item.className = "wish-item";
-
-      const header = document.createElement("div");
-      header.className = "wish-header";
-
-      const nameEl = document.createElement("span");
-      nameEl.className = "wish-name";
-      nameEl.textContent = w.name || "Khách mời";
-
-      const badge = document.createElement("span");
-      badge.className = "wish-badge";
-      badge.textContent = w.attendance || "Lời chúc";
-
-      header.appendChild(nameEl);
-      header.appendChild(badge);
-
-      const msg = document.createElement("p");
-      msg.className = "wish-msg";
-      msg.textContent = w.message || "";
-
-      item.appendChild(header);
-      item.appendChild(msg);
-      container.appendChild(item);
+      const hd = document.createElement("div");
+      hd.className = "wish-header";
+      const n = document.createElement("span");
+      n.className = "wish-name";
+      n.textContent = w.name || "Khách mời";
+      const b = document.createElement("span");
+      b.className = "wish-badge";
+      b.textContent = w.attendance || "Lời chúc";
+      hd.appendChild(n);
+      hd.appendChild(b);
+      const m = document.createElement("p");
+      m.className = "wish-msg";
+      m.textContent = w.message || "";
+      item.appendChild(hd);
+      item.appendChild(m);
+      box.appendChild(item);
     });
   }
 
   function initRSVP() {
-    const section = $("rsvpSection");
-    if (!data.rsvp.enabled) {
-      section.style.display = "none";
-      return;
-    }
-
     const note = $("rsvpModeNote");
-    let wishes = loadLocalWishes();
+    let wishes = loadWishes();
     renderWishes(wishes);
 
     if (data.rsvp.scriptUrl) {
       note.style.display = "none";
       fetch(data.rsvp.scriptUrl)
-        .then((res) => res.json())
-        .then((json) => {
-          if (Array.isArray(json.wishes) && json.wishes.length) {
-            wishes = json.wishes;
+        .then((r) => r.json())
+        .then((j) => {
+          if (Array.isArray(j.wishes) && j.wishes.length) {
+            wishes = j.wishes;
             renderWishes(wishes);
           }
         })
         .catch(() => {});
     } else {
-      note.textContent = "Chế độ xem trước: lời chúc được lưu tạm trên trình duyệt. Khi dán URL Google Apps Script vào data.js, dữ liệu sẽ tự động đổ về Google Sheets.";
+      note.textContent = "Chế độ xem trước: lời chúc lưu tạm trên trình duyệt. Khi gắn Google Apps Script vào data.js, dữ liệu sẽ về Google Sheets.";
     }
 
     $("rsvpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const submitBtn = $("rsvpSubmitBtn");
       const name = $("rsvpName").value.trim();
       const attendance = $("rsvpAttendance").value;
-      const guests = $("rsvpGuests").value;
-      const message = $("rsvpMessage").value.trim();
-
+      const guests = Number($("rsvpGuests").value) || 1;
+      const message = $("rsvpMessage").value.trim() || "Chúc hai bạn trăm năm hạnh phúc!";
       if (!name) {
         showToast("Vui lòng nhập tên của bạn.");
         return;
       }
-
-      const payload = {
-        name,
-        attendance,
-        guests: Number(guests) || 1,
-        message: message || "Chúc hai bạn trăm năm hạnh phúc!"
-      };
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Đang gửi...";
+      const payload = { name, attendance, guests, message };
+      const btn = $("rsvpSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi...";
 
       if (data.rsvp.scriptUrl) {
         try {
@@ -686,81 +512,50 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-          wishes.unshift(payload);
-          renderWishes(wishes);
-          $("rsvpMessage").value = "";
-          celebrateGoldDust();
-          showToast("Đã gửi xác nhận & lời chúc. Cảm ơn bạn!");
-        } catch (_) {
-          showToast("Không gửi được lúc này, vui lòng thử lại sau.");
-        }
-      } else {
-        wishes.unshift(payload);
-        saveLocalWishes(wishes);
-        renderWishes(wishes);
-        $("rsvpMessage").value = "";
-        celebrateGoldDust();
-        showToast("Đã lưu xác nhận thành công (chế độ xem trước)!");
+        } catch (_) {}
       }
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Gửi xác nhận & lời chúc";
+      wishes.unshift(payload);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes.slice(0, 40)));
+      } catch (_) {}
+      renderWishes(wishes);
+      $("rsvpMessage").value = "";
+      celebrateGoldDust();
+      showToast("Đã gửi xác nhận & lời chúc. Cảm ơn bạn!");
+      btn.disabled = false;
+      btn.textContent = "Gửi xác nhận & lời chúc";
     });
   }
 
-  function initGiftQR() {
-    const section = $("qrSection");
-    if (!data.giftQR || !data.giftQR.enabled) {
-      section.style.display = "none";
+  function initModals() {
+    $("closeLightboxBtn").addEventListener("click", () => $("lightboxModal").classList.remove("open"));
+    $("lightboxModal").addEventListener("click", (e) => {
+      if (e.target.id === "lightboxModal") $("lightboxModal").classList.remove("open");
+    });
+
+    if (!data.showLinkBuilder) {
+      $("openLinkBuilderBtn").style.display = "none";
       return;
     }
-    $("qrTitle").textContent = data.giftQR.title;
-    $("qrSubtitle").textContent = data.giftQR.subtitle;
-
-    const grid = $("qrGrid");
-    grid.innerHTML = "";
-    data.giftQR.accounts.forEach((acc) => {
-      const card = document.createElement("div");
-      card.className = "qr-card";
-
-      const side = document.createElement("p");
-      side.className = "family-label";
-      side.textContent = acc.side;
-
-      const qrBox = document.createElement("div");
-      qrBox.className = "qr-box";
-      if (acc.qrImage) {
-        const img = document.createElement("img");
-        img.src = acc.qrImage;
-        img.alt = "QR " + acc.side;
-        qrBox.appendChild(img);
-      } else {
-        qrBox.textContent = "Ảnh QR";
-      }
-
-      const bank = document.createElement("p");
-      bank.className = "family-parents";
-      bank.textContent = acc.bank;
-
-      const accNum = document.createElement("p");
-      accNum.className = "family-address";
-      accNum.textContent = acc.accountNumber + " — " + acc.accountName;
-
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "btn btn-subtle";
-      copyBtn.style.marginTop = "10px";
-      copyBtn.textContent = "Sao chép STK";
-      copyBtn.addEventListener("click", () => {
-        copyText(acc.accountNumber, "Đã sao chép số tài khoản " + acc.side + "!");
-      });
-
-      card.appendChild(side);
-      card.appendChild(qrBox);
-      card.appendChild(bank);
-      card.appendChild(accNum);
-      card.appendChild(copyBtn);
-      grid.appendChild(card);
+    $("openLinkBuilderBtn").addEventListener("click", () => {
+      $("linkBuilderModal").classList.add("open");
+      updateLink();
+    });
+    $("closeLinkBuilderBtn").addEventListener("click", () => $("linkBuilderModal").classList.remove("open"));
+    $("linkBuilderModal").addEventListener("click", (e) => {
+      if (e.target.id === "linkBuilderModal") $("linkBuilderModal").classList.remove("open");
+    });
+    const inp = $("builderGuestInput");
+    function updateLink() {
+      const raw = (inp.value || "").trim();
+      const base = window.location.origin === "null"
+        ? "https://tenmiencuaban.id.vn/"
+        : window.location.origin + window.location.pathname;
+      $("generatedLinkOut").value = raw ? base + "?guest=" + encodeURIComponent(raw.replace(/\s+/g, "-")) : base;
+    }
+    inp.addEventListener("input", updateLink);
+    $("copyGeneratedLinkBtn").addEventListener("click", () => {
+      copyText($("generatedLinkOut").value, "Đã sao chép link mời khách!");
     });
   }
 
@@ -770,15 +565,13 @@
       btn.style.display = "none";
       return;
     }
-
     if (data.music.src) {
       audioEl = new Audio(data.music.src);
       audioEl.loop = true;
     }
-
     btn.addEventListener("click", () => {
       if (!audioEl) {
-        showToast("Chưa có file nhạc — thêm assets/audio/bg-music.mp3 và khai báo trong data.js.");
+        showToast("Thêm file nhạc vào assets/audio/bg-music.mp3 và khai báo trong data.js nhé.");
         return;
       }
       if (isPlaying) {
@@ -791,31 +584,22 @@
           isPlaying = true;
           btn.classList.add("playing");
           $("musicLabel").textContent = "Đang phát";
-        }).catch(() => {
-          showToast("Trình duyệt chặn phát nhạc, hãy chạm lại một lần nữa.");
-        });
+        }).catch(() => {});
       }
     });
   }
 
-  function initBackToTop() {
-    $("backToTopBtn").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
   initMusic();
-  renderHeroAndInfo();
+  renderMain();
   renderCalendar();
-  initAddToCalendar();
-  initIntroOverlay();
-  renderSchedule();
+  renderTimeline();
   renderGallery();
   startCountdown();
+  initAddToCalendar();
   initRSVP();
-  initGiftQR();
   initModals();
-  initBackToTop();
-  initFallingPetals();
+  initIntro();
+  initPetals();
   initScrollReveal();
+  $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 })();
