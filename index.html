@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Đính Hôn Online</title>
-  <meta name="description" content="Trân trọng kính mời quý khách đến chung vui Lễ Đính Hôn cùng gia đình chúng tôi." />
+  <title>Thiệp Đính Hôn — Thành Lợi &amp; Thúy Vy</title>
+  <meta name="description" content="Trân trọng kính mời quý khách đến chung vui Lễ Đính Hôn của Thành Lợi &amp; Thúy Vy ngày 17/01/2027." />
 
   <!-- Thẻ Open Graph hiển thị ảnh đẹp khi gửi link qua Zalo / Messenger -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Thiệp Mời Lễ Đính Hôn" />
-  <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi." />
+  <meta property="og:title" content="Thiệp Mời Lễ Đính Hôn — Thành Lợi &amp; Thúy Vy" />
+  <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi ngày 17/01/2027." />
   <meta property="og:url" content="https://tenmiencuaban.id.vn/" />
   <meta property="og:image" content="https://tenmiencuaban.id.vn/assets/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
 </head>
 <body>
   <!-- MÀN HÌNH BÌA MỞ THIỆP -->
@@ -27,10 +27,10 @@
       <div class="intro-seal" aria-hidden="true">囍</div>
       <p class="intro-eyebrow" id="introEyebrow">Trân trọng kính mời</p>
       <h2 class="intro-title font-serif" id="introTitle">Lễ Đính Hôn</h2>
-      <p class="intro-names font-serif" id="introNames"></p>
+      <p class="intro-names font-serif" id="introNames">Thành Lợi &amp; Thúy Vy</p>
       <p class="intro-guest" id="introGuest"></p>
-      <p class="intro-date" id="introDate"></p>
-      <button type="button" class="intro-open-btn" id="openInviteBtn">Mở thiệp</button>
+      <p class="intro-date" id="introDate">17 / 01 / 2027</p>
+      <button type="button" class="intro-open-btn" id="openInviteBtn" onclick="window.__openInvite && window.__openInvite()">Mở thiệp</button>
     </div>
   </div>
 
@@ -50,19 +50,19 @@
         </div>
 
         <div class="couple-names font-serif">
-          <span id="heroGroom"></span>
+          <span id="heroGroom">Thành Lợi</span>
           <span class="amp">&amp;</span>
-          <span id="heroBride"></span>
+          <span id="heroBride">Thúy Vy</span>
         </div>
 
         <div class="hero-cover-wrap" id="heroCoverWrap"></div>
 
         <div class="hero-date-pill">
-          <span id="heroDayTime"></span>
+          <span id="heroDayTime">Chủ Nhật, 09:00</span>
           <span aria-hidden="true">•</span>
-          <strong id="heroSolarDate"></strong>
+          <strong id="heroSolarDate">17 / 01 / 2027</strong>
         </div>
-        <p class="hero-lunar" id="heroLunarDate"></p>
+        <p class="hero-lunar" id="heroLunarDate">Nhằm ngày 10 tháng 12 năm Bính Ngọ</p>
         <p class="hero-quote font-serif" id="heroQuote"></p>
       </div>
     </section>
@@ -132,7 +132,7 @@
         <p class="venue-name" id="venueName">Tư gia nhà gái</p>
         <p class="venue-addr" id="venueAddr"></p>
         <div class="btn-row">
-          <a class="btn btn-primary" id="mapsLink" href="https://maps.google.com/?q=Vietnam" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" id="mapsLink" href="https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA" target="_blank" rel="noopener noreferrer">
             Mở Google Maps
           </a>
           <button type="button" class="btn btn-outline" id="copyAddrBtn">
@@ -252,7 +252,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js?v=3"></script>
+  <script src="assets/js/app.js?v=3"></script>
 </body>
 </html>
