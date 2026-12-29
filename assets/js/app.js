@@ -49,6 +49,17 @@
     document.body.removeChild(ta);
   }
 
+  function renderParentLines(elId, father, mother) {
+    const el = $(elId);
+    if (!el) return;
+    el.innerHTML = "";
+    [father, mother].filter(Boolean).forEach((line) => {
+      const div = document.createElement("div");
+      div.textContent = line;
+      el.appendChild(div);
+    });
+  }
+
   function createPlaceholderNode(title, hint) {
     const wrap = document.createElement("div");
     wrap.className = "photo-placeholder";
@@ -132,13 +143,13 @@
       coverWrap.appendChild(createPlaceholderNode("Ảnh bìa cặp đôi", "Thêm ảnh vào assets/images/cover.webp"));
     }
 
-    // Hai gia đình
-    $("groomParents").textContent = data.groom.father + "\n" + data.groom.mother;
+    // Hai gia đình (mỗi người 1 dòng riêng)
+    renderParentLines("groomParents", data.groom.father, data.groom.mother);
     $("groomAddr").textContent = data.groom.address;
-    $("brideParents").textContent = data.bride.father + "\n" + data.bride.mother;
+    renderParentLines("brideParents", data.bride.father, data.bride.mother);
     $("brideAddr").textContent = data.bride.address;
     $("announcePair").textContent = data.groom.fullName + "  ♥  " + data.bride.fullName;
-    $("announceRoles").textContent = data.groom.role + "  •  " + data.bride.role;
+    $("announceRoles").textContent = [data.groom.role, data.bride.role].filter(Boolean).join("  •  ");
 
     // Địa điểm
     $("venueName").textContent = data.venue.name;
