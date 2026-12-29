@@ -17,8 +17,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5" />
 </head>
 <body>
   <!-- MÀN HÌNH BÌA MỞ THIỆP -->
@@ -34,7 +34,7 @@
     </div>
   </div>
 
-  <!-- LỚP NHŨ VÀNG MẢNH Ở NỀN -->
+  <!-- LỚP CÁNH HOA & LÁ VÀNG RƠI NHẸ -->
   <div class="shimmer-layer" id="shimmerLayer" aria-hidden="true"></div>
 
   <main class="page-shell">
@@ -57,70 +57,97 @@
 
         <div class="hero-cover-wrap" id="heroCoverWrap"></div>
 
-        <div class="hero-date-pill">
-          <span id="heroDayTime">Chủ Nhật, 09:00</span>
-          <span aria-hidden="true">•</span>
-          <strong id="heroSolarDate">17 / 01 / 2027</strong>
-        </div>
-        <p class="hero-lunar" id="heroLunarDate">Nhằm ngày 10 tháng 12 năm Bính Ngọ</p>
         <p class="hero-quote font-serif" id="heroQuote"></p>
       </div>
     </section>
 
-    <!-- 2. HAI GIA ĐÌNH -->
-    <section class="card card-ornament reveal" id="families">
-      <p class="section-eyebrow">Hai bên gia đình</p>
-      <h2 class="section-title font-serif">Trân Trọng Báo Tin</h2>
-      <div class="divider-ornament" aria-hidden="true">✦</div>
-
-      <div class="families-grid">
-        <div class="family-box">
-          <p class="family-label">Nhà trai</p>
-          <div class="family-parents" id="groomParents"></div>
-          <p class="family-address" id="groomAddr"></p>
+    <!-- 2. HAI GIA ĐÌNH, THỜI GIAN, ĐẾM NGƯỢC & LỊCH THÁNG (PHONG CÁCH ĐỎ ĐÔ NHƯ MẪU) -->
+    <section class="card burgundy-panel reveal" id="families">
+      <div class="burgundy-inner">
+        <!-- 2 cột ba mẹ ngăn bởi đường kẻ dọc -->
+        <div class="ref-families">
+          <div class="ref-family-col">
+            <p class="ref-family-label">Nhà trai</p>
+            <div class="ref-parents" id="groomParents"></div>
+            <p class="ref-addr" id="groomAddr"></p>
+          </div>
+          <div class="ref-family-divider" aria-hidden="true"></div>
+          <div class="ref-family-col">
+            <p class="ref-family-label">Nhà gái</p>
+            <div class="ref-parents" id="brideParents"></div>
+            <p class="ref-addr" id="brideAddr"></p>
+          </div>
         </div>
-        <div class="family-box">
-          <p class="family-label">Nhà gái</p>
-          <div class="family-parents" id="brideParents"></div>
-          <p class="family-address" id="brideAddr"></p>
-        </div>
-      </div>
 
-      <div class="couple-announce">
-        <p>Trân trọng báo tin lễ đính hôn của hai con chúng tôi</p>
-        <div class="big-pair font-serif" id="announcePair"></div>
-        <p id="announceRoles"></p>
+        <!-- Lời báo tin & Tên 2 bạn xếp dọc -->
+        <div class="ref-announce">
+          <p class="ref-announce-lead">TRÂN TRỌNG BÁO TIN LỄ ĐÍNH HÔN<br />CỦA HAI CON CHÚNG TÔI</p>
+          <div class="ref-couple-stack font-serif">
+            <div class="ref-person" id="announceGroom">Nguyễn Hữu Thành Lợi</div>
+            <div class="ref-amp">&amp;</div>
+            <div class="ref-person" id="announceBride">Nguyễn Thúy Vy</div>
+          </div>
+          <p class="ref-roles" id="announceRoles"></p>
+        </div>
+
+        <div class="ref-hr" aria-hidden="true"></div>
+
+        <!-- Thời gian cử hành -->
+        <div class="ref-ceremony">
+          <p class="ref-ceremony-lead" id="ceremonyVenueLead">LỄ ĐÍNH HÔN ĐƯỢC CỬ HÀNH TẠI TƯ GIA</p>
+          <p class="ref-ceremony-time" id="ceremonyTimeLine">VÀO LÚC 09:00</p>
+
+          <div class="ref-date-row">
+            <span class="ref-date-side" id="refWeekday">CHỦ NHẬT</span>
+            <span class="ref-date-day font-serif" id="refDayNum">17</span>
+            <span class="ref-date-side" id="refMonthText">THÁNG 01</span>
+          </div>
+          <p class="ref-date-year font-serif" id="refYearText">NĂM 2027</p>
+          <p class="ref-lunar" id="refLunarText">(Nhằm ngày 10 tháng 12 năm Bính Ngọ)</p>
+        </div>
+
+        <!-- Đồng hồ đếm ngược tối giản -->
+        <div class="ref-countdown" aria-live="polite">
+          <div class="ref-cd-item">
+            <span class="ref-cd-num font-serif" id="cdDays">00</span>
+            <span class="ref-cd-label">ngày</span>
+          </div>
+          <div class="ref-cd-item">
+            <span class="ref-cd-num font-serif" id="cdHours">00</span>
+            <span class="ref-cd-label">giờ</span>
+          </div>
+          <div class="ref-cd-item">
+            <span class="ref-cd-num font-serif" id="cdMins">00</span>
+            <span class="ref-cd-label">phút</span>
+          </div>
+          <div class="ref-cd-item">
+            <span class="ref-cd-num font-serif" id="cdSecs">00</span>
+            <span class="ref-cd-label">giây</span>
+          </div>
+        </div>
+        <p class="ref-cd-status" id="countdownStatus"></p>
+
+        <!-- Lịch tháng tự động khoanh trái tim -->
+        <div class="ref-calendar-wrap" id="calendarBox">
+          <div class="ref-cal-weekdays" aria-hidden="true">
+            <span>T2</span>
+            <span>T3</span>
+            <span>T4</span>
+            <span>T5</span>
+            <span>T6</span>
+            <span>T7</span>
+            <span>CN</span>
+          </div>
+          <div class="ref-cal-grid" id="calendarGrid"></div>
+        </div>
+
+        <button type="button" class="ref-add-cal-btn" id="addToCalendarBtn">
+          Thêm vào lịch
+        </button>
       </div>
     </section>
 
-    <!-- 3. ĐẾM NGƯỢC -->
-    <section class="card reveal" id="countdown">
-      <p class="section-eyebrow">Save the date</p>
-      <h2 class="section-title font-serif">Đếm Ngược Ngày Vui</h2>
-      <div class="divider-ornament" aria-hidden="true">✦</div>
-
-      <div class="countdown-grid" aria-live="polite">
-        <div class="countdown-box">
-          <span class="countdown-num" id="cdDays">00</span>
-          <span class="countdown-label">Ngày</span>
-        </div>
-        <div class="countdown-box">
-          <span class="countdown-num" id="cdHours">00</span>
-          <span class="countdown-label">Giờ</span>
-        </div>
-        <div class="countdown-box">
-          <span class="countdown-num" id="cdMins">00</span>
-          <span class="countdown-label">Phút</span>
-        </div>
-        <div class="countdown-box">
-          <span class="countdown-num" id="cdSecs">00</span>
-          <span class="countdown-label">Giây</span>
-        </div>
-      </div>
-      <p class="countdown-status" id="countdownStatus"></p>
-    </section>
-
-    <!-- 4. LỊCH TRÌNH & BẢN ĐỒ -->
+    <!-- 3. LỊCH TRÌNH & BẢN ĐỒ -->
     <section class="card reveal" id="schedule">
       <p class="section-eyebrow">Chương trình &amp; Địa điểm</p>
       <h2 class="section-title font-serif">Lịch Trình Buổi Lễ</h2>
@@ -142,7 +169,7 @@
       </div>
     </section>
 
-    <!-- 5. ALBUM ẢNH -->
+    <!-- 4. ALBUM ẢNH -->
     <section class="card reveal" id="album">
       <p class="section-eyebrow">Kỷ niệm</p>
       <h2 class="section-title font-serif">Khoảnh Khắc Đáng Nhớ</h2>
@@ -150,7 +177,7 @@
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
-    <!-- 6. XÁC NHẬN THAM DỰ & LỜI CHÚC -->
+    <!-- 5. XÁC NHẬN THAM DỰ & LỜI CHÚC -->
     <section class="card card-ornament reveal" id="rsvpSection">
       <p class="section-eyebrow">RSVP &amp; Sổ lưu bút</p>
       <h2 class="section-title font-serif">Xác Nhận &amp; Gửi Lời Chúc</h2>
@@ -204,7 +231,7 @@
       <div class="qr-grid" id="qrGrid"></div>
     </section>
 
-    <!-- 7. CHÂN TRANG -->
+    <!-- 6. CHÂN TRANG -->
     <footer class="card footer-card reveal">
       <h2 class="footer-thanks font-serif">Xin Chân Thành Cảm Ơn</h2>
       <p class="footer-sub">Sự hiện diện của quý khách là niềm vinh hạnh lớn của gia đình hai bên.</p>
@@ -252,7 +279,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=3"></script>
-  <script src="assets/js/app.js?v=3"></script>
+  <script src="assets/js/data.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
