@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Đính Hôn Online</title>
+  <meta name="description" content="Trân trọng kính mời quý khách đến chung vui Lễ Đính Hôn cùng gia đình chúng tôi." />
+
+  <!-- Thẻ Open Graph hiển thị ảnh đẹp khi gửi link qua Zalo / Messenger -->
+  <!-- Nhớ thay tenmiencuaban.id.vn bằng tên miền thật của bạn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thiệp Mời Lễ Đính Hôn" />
+  <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi." />
+  <meta property="og:url" content="https://tenmiencuaban.id.vn/" />
+  <meta property="og:image" content="https://tenmiencuaban.id.vn/assets/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <!-- 1. MÀN HÌNH MỞ ĐẦU -->
+    <section class="card hero-card" id="top">
+      <div class="hero-inner">
+        <div class="emblem-badge" aria-hidden="true">囍</div>
+        <p class="hero-subtitle" id="heroSubtitle">Trân trọng báo tin và kính mời</p>
+        <h1 class="hero-title font-serif" id="heroTitle">Lễ Đính Hôn</h1>
+
+        <div class="guest-banner" id="guestBanner">
+          Trân trọng kính mời: <strong id="guestNameText">Quý khách</strong>
+        </div>
+
+        <div class="couple-names font-serif">
+          <span id="heroGroom">[Tên Chú Rể]</span>
+          <span class="amp">&amp;</span>
+          <span id="heroBride">[Tên Cô Dâu]</span>
+        </div>
+
+        <div class="hero-cover-wrap" id="heroCoverWrap"></div>
+
+        <div class="hero-date-pill">
+          <span id="heroDayTime">Thứ Bảy, 09:00</span>
+          <span aria-hidden="true">•</span>
+          <strong id="heroSolarDate">20 / 03 / 2027</strong>
+        </div>
+        <p class="hero-lunar" id="heroLunarDate">Nhằm ngày 13 tháng 02 năm Đinh Mùi</p>
+        <p class="hero-quote font-serif" id="heroQuote"></p>
+      </div>
+    </section>
+
+    <!-- 2. HAI GIA ĐÌNH -->
+    <section class="card card-ornament" id="families">
+      <p class="section-eyebrow">Hai bên gia đình</p>
+      <h2 class="section-title font-serif">Trân Trọng Báo Tin</h2>
+      <div class="divider-ornament" aria-hidden="true">✦</div>
+
+      <div class="families-grid">
+        <div class="family-box">
+          <p class="family-label">Nhà trai</p>
+          <p class="family-parents" id="groomParents"></p>
+          <p class="family-address" id="groomAddr"></p>
+        </div>
+        <div class="family-box">
+          <p class="family-label">Nhà gái</p>
+          <p class="family-parents" id="brideParents"></p>
+          <p class="family-address" id="brideAddr"></p>
+        </div>
+      </div>
+
+      <div class="couple-announce">
+        <p>Trân trọng báo tin lễ đính hôn của hai con chúng tôi</p>
+        <div class="big-pair font-serif" id="announcePair"></div>
+        <p id="announceRoles"></p>
+      </div>
+    </section>
+
+    <!-- 3. ĐẾM NGƯỢC -->
+    <section class="card" id="countdown">
+      <p class="section-eyebrow">Save the date</p>
+      <h2 class="section-title font-serif">Đếm Ngược Ngày Vui</h2>
+      <div class="divider-ornament" aria-hidden="true">✦</div>
+
+      <div class="countdown-grid" aria-live="polite">
+        <div class="countdown-box">
+          <span class="countdown-num" id="cdDays">00</span>
+          <span class="countdown-label">Ngày</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cdHours">00</span>
+          <span class="countdown-label">Giờ</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cdMins">00</span>
+          <span class="countdown-label">Phút</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cdSecs">00</span>
+          <span class="countdown-label">Giây</span>
+        </div>
+      </div>
+      <p class="countdown-status" id="countdownStatus"></p>
+    </section>
+
+    <!-- 4. LỊCH TRÌNH & BẢN ĐỒ -->
+    <section class="card" id="schedule">
+      <p class="section-eyebrow">Chương trình &amp; Địa điểm</p>
+      <h2 class="section-title font-serif">Lịch Trình Buổi Lễ</h2>
+      <div class="divider-ornament" aria-hidden="true">✦</div>
+
+      <ul class="timeline" id="scheduleList"></ul>
+
+      <div class="venue-box">
+        <p class="venue-name" id="venueName">Tư gia nhà gái</p>
+        <p class="venue-addr" id="venueAddr"></p>
+        <div class="btn-row">
+          <a class="btn btn-primary" id="mapsLink" href="https://maps.google.com/?q=Vietnam" target="_blank" rel="noopener noreferrer">
+            Mở Google Maps
+          </a>
+          <button type="button" class="btn btn-outline" id="copyAddrBtn">
+            Sao chép địa chỉ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ALBUM ẢNH -->
+    <section class="card" id="album">
+      <p class="section-eyebrow">Kỷ niệm</p>
+      <h2 class="section-title font-serif">Khoảnh Khắc Đáng Nhớ</h2>
+      <div class="divider-ornament" aria-hidden="true">✦</div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- 6. XÁC NHẬN THAM DỰ & LỜI CHÚC -->
+    <section class="card card-ornament" id="rsvpSection">
+      <p class="section-eyebrow">RSVP &amp; Sổ lưu bút</p>
+      <h2 class="section-title font-serif">Xác Nhận &amp; Gửi Lời Chúc</h2>
+      <div class="divider-ornament" aria-hidden="true">✦</div>
+
+      <div class="mode-note" id="rsvpModeNote"></div>
+
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label" for="rsvpName">Tên của bạn *</label>
+          <input class="form-control" id="rsvpName" type="text" placeholder="Ví dụ: Anh Minh / Bạn Lan..." required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="rsvpAttendance">Xác nhận tham dự</label>
+            <select class="form-control" id="rsvpAttendance">
+              <option value="Tham dự">Chắc chắn tham dự</option>
+              <option value="Gửi lời chúc">Xin phép gửi lời chúc</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rsvpGuests">Số người đi cùng</label>
+            <select class="form-control" id="rsvpGuests">
+              <option value="1">1 người</option>
+              <option value="2">2 người</option>
+              <option value="3">3 người</option>
+              <option value="4">4 người trở lên</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rsvpMessage">Lời chúc gửi hai bạn</label>
+          <textarea class="form-control" id="rsvpMessage" rows="3" placeholder="Gửi lời chúc tốt đẹp đến đôi uyên ương..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="rsvpSubmitBtn" style="width: 100%;">
+          Gửi xác nhận &amp; lời chúc
+        </button>
+      </form>
+
+      <div class="wishes-list" id="wishesList"></div>
+    </section>
+
+    <!-- MÃ QR MỪNG CƯỚI (Ẩn mặc định cho đám hỏi, bật trong data.js khi cần) -->
+    <section class="card" id="qrSection">
+      <p class="section-eyebrow">Chúc phúc</p>
+      <h2 class="section-title font-serif" id="qrTitle">Hộp quà chúc phúc</h2>
+      <p class="countdown-status" id="qrSubtitle" style="margin-top: -10px; margin-bottom: 16px;"></p>
+      <div class="qr-grid" id="qrGrid"></div>
+    </section>
+
+    <!-- 7. CHÂN TRANG -->
+    <footer class="card footer-card">
+      <h2 class="footer-thanks font-serif">Xin Chân Thành Cảm Ơn</h2>
+      <p class="footer-sub">Sự hiện diện của quý khách là niềm vinh hạnh lớn của gia đình hai bên.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-subtle" id="backToTopBtn">Lên đầu trang</button>
+        <button type="button" class="btn btn-subtle" id="openLinkBuilderBtn">Tạo link mời riêng</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Nút bật/tắt nhạc -->
+  <button type="button" class="music-fab" id="musicBtn" aria-label="Bật hoặc tắt nhạc nền">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span id="musicLabel">Bật nhạc</span>
+  </button>
+
+  <!-- Modal phóng to ảnh -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeLightboxBtn" aria-label="Đóng">×</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Ảnh phóng to" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Modal tạo link mời riêng (?guest=...) -->
+  <div class="modal-backdrop" id="linkBuilderModal" role="dialog" aria-modal="true" aria-label="Tạo link mời riêng">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeLinkBuilderBtn" aria-label="Đóng">×</button>
+      <h3 class="section-title font-serif" style="font-size: 24px; margin-bottom: 10px;">Tạo Link Mời Riêng</h3>
+      <p class="countdown-status" style="margin: 0 0 14px;">Nhập tên khách mời để tạo đường dẫn hiển thị lời mời riêng trên thiệp.</p>
+      <div class="form-group">
+        <label class="form-label" for="builderGuestInput">Tên khách mời</label>
+        <input class="form-control" id="builderGuestInput" type="text" placeholder="Ví dụ: Anh Minh và Gia đình" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="generatedLinkOut">Đường dẫn mời</label>
+        <input class="form-control" id="generatedLinkOut" type="text" readonly />
+      </div>
+      <button type="button" class="btn btn-primary" id="copyGeneratedLinkBtn" style="width: 100%;">
+        Sao chép link gửi Zalo / Messenger
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
