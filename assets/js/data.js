@@ -7,41 +7,42 @@
  */
 window.INVITATION_DATA = {
   // 1. THÔNG TIN CHUNG
-  eventTitle: "Lễ Đính Hôn", // Có thể đổi thành "Lễ Ăn Hỏi" hoặc "Lễ Thành Hôn"
+  eventTitle: "Lễ Đính Hôn",
   eventSubtitle: "Trân trọng báo tin và kính mời",
   quote: "Trăm năm tình viên mãn, bạc đầu nghĩa phu thê.",
 
-  // 2. THÔNG TIN CẶP ĐÔI & HAI GIA ĐÌNH
+  // 2. THÔNG TIN HAI GIA ĐÌNH
+  // Nhà trai: sau này có thông tin bạn vào đúng mục groom này để sửa
   groom: {
-    shortName: "[Tên Chú Rể]",
-    fullName: "[Họ và Tên Chú Rể]",
-    role: "Trưởng nam", // hoặc "Thứ nam", "Út nam"
-    father: "Ông [Họ và Tên Bố Chú Rể]",
-    mother: "Bà [Họ và Tên Mẹ Chú Rể]",
-    address: "[Địa chỉ gia đình nhà trai]"
+    shortName: "Thành Lợi",
+    fullName: "Nguyễn Hữu Thành Lợi",
+    role: "Trưởng nam", // Sửa lại: Thứ nam / Út nam (hoặc để "" nếu không ghi)
+    father: "Ông [Bổ sung sau]",
+    mother: "Bà [Bổ sung sau]",
+    address: "[Địa chỉ nhà trai - bổ sung sau]"
   },
+  // Nhà gái
   bride: {
-    shortName: "[Tên Cô Dâu]",
-    fullName: "[Họ và Tên Cô Dâu]",
-    role: "Trưởng nữ", // hoặc "Thứ nữ", "Út nữ"
-    father: "Ông [Họ và Tên Bố Cô Dâu]",
-    mother: "Bà [Họ và Tên Mẹ Cô Dâu]",
-    address: "[Địa chỉ gia đình nhà gái]"
+    shortName: "Thúy Vy",
+    fullName: "Nguyễn Thúy Vy",
+    role: "Trưởng nữ", // Sửa lại: Thứ nữ / Út nữ (hoặc để "" nếu không ghi)
+    father: "Ông Nguyễn Trung Tâm",
+    mother: "Bà Nguyễn Thị Kim Liên",
+    address: "[Điền địa chỉ nhà gái]"
   },
 
-  // 3. THỜI GIAN TỔ CHỨC (Định dạng ISO theo giờ Việt Nam +07:00)
-  // Đồng hồ đếm ngược sẽ tính tự động dựa theo mốc này
-  dateISO: "2027-03-20T09:00:00+07:00",
-  dayOfWeek: "Thứ Bảy",
+  // 3. THỜI GIAN TỔ CHỨC (Sửa lại giờ 09:00 nếu khác)
+  dateISO: "2027-01-17T09:00:00+07:00",
+  dayOfWeek: "Chủ Nhật",
   timeText: "09:00",
-  solarDateText: "20 / 03 / 2027",
-  lunarDateText: "Nhằm ngày 13 tháng 02 năm Đinh Mùi",
+  solarDateText: "17 / 01 / 2027",
+  lunarDateText: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
 
   // 4. ĐỊA ĐIỂM TỔ CHỨC (Tư gia nhà gái)
   venue: {
     name: "Tư gia nhà gái",
-    address: "[Số nhà, Thôn/Đường, Xã/Phường, Huyện/Quận, Tỉnh/Thành phố]",
-    mapsUrl: "https://maps.google.com/?q=Vietnam" // Thay bằng link chia sẻ Google Maps thật
+    address: "[Điền địa chỉ nhà gái]",
+    mapsUrl: "https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA"
   },
 
   // 5. LỊCH TRÌNH BUỔI LỄ
@@ -63,9 +64,9 @@ window.INVITATION_DATA = {
     }
   ],
 
-  // 6. HÌNH ẢNH (Để trống "" sẽ hiển thị khung mẫu thanh lịch; thêm ảnh vào assets/images/ rồi điền đường dẫn)
+  // 6. HÌNH ẢNH (Bổ sung sau vào assets/images/)
   photos: {
-    cover: "", // Ví dụ: "assets/images/cover.webp"
+    cover: "",
     gallery: [
       { src: "", caption: "Khoảnh khắc bên nhau", hint: "assets/images/album-1.webp" },
       { src: "", caption: "Ngày chung đôi", hint: "assets/images/album-2.webp" },
@@ -74,53 +75,35 @@ window.INVITATION_DATA = {
     ]
   },
 
-  // 7. NHẠC NỀN (Thêm file MP3 nhẹ vào assets/audio/bg-music.mp3 rồi điền đường dẫn)
+  // 7. NHẠC NỀN
   music: {
     enabled: true,
-    src: "", // Ví dụ: "assets/audio/bg-music.mp3"
+    src: "",
     title: "Nhạc nền lễ đính hôn"
   },
 
   // 8. KẾT NỐI GOOGLE SHEETS (Lưu RSVP & Lời chúc)
-  // Dán URL Web App từ Google Apps Script vào đây. Để trống "" sẽ chạy chế độ xem trước cục bộ.
   rsvp: {
     enabled: true,
     scriptUrl: ""
   },
 
-  // 9. MÃ QR MỪNG CƯỚI / ĐÍNH HÔN (Mặc định tắt cho đám hỏi; đổi enabled: true khi cần dùng)
+  // 9. MÃ QR MỪNG (Mặc định tắt cho đám hỏi)
   giftQR: {
     enabled: false,
     title: "Hộp quà chúc phúc",
     subtitle: "Sự hiện diện của quý khách là niềm vinh hạnh lớn nhất của gia đình.",
-    accounts: [
-      {
-        side: "Nhà trai",
-        bank: "[Tên Ngân hàng]",
-        accountNumber: "[Số tài khoản]",
-        accountName: "[TÊN CHỦ TÀI KHOẢN]",
-        qrImage: "" // Ví dụ: "assets/images/qr-groom.png"
-      },
-      {
-        side: "Nhà gái",
-        bank: "[Tên Ngân hàng]",
-        accountNumber: "[Số tài khoản]",
-        accountName: "[TÊN CHỦ TÀI KHOẢN]",
-        qrImage: "" // Ví dụ: "assets/images/qr-bride.png"
-      }
-    ]
+    accounts: []
   },
 
-  // 10. TIỆN ÍCH TẠO LINK MỜI KHÁCH (?guest=...) Ở CHÂN TRANG
-  // Đổi thành false nếu không muốn hiển thị nút này cho khách thấy
+  // 10. NÚT TẠO LINK MỜI KHÁCH (?guest=...) Ở CHÂN TRANG
   showLinkBuilder: true,
 
-  // Lời chúc mẫu khi chưa kết nối Google Sheets
   initialWishes: [
     {
       name: "Gia đình & Bạn bè",
       attendance: "Tham dự",
-      message: "Chúc hai bạn có một lễ đính hôn thật ấm cúng, viên mãn và sớm về chung một nhà!",
+      message: "Chúc Thành Lợi và Thúy Vy có một lễ đính hôn thật ấm cúng và viên mãn!",
       createdAt: "Mẫu hiển thị"
     }
   ]
