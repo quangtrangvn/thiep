@@ -11,8 +11,8 @@ window.INVITATION_DATA = {
     shortName: "Thành Lợi",
     fullName: "Nguyễn Hữu Thành Lợi",
     role: "TRƯỞNG NAM",
-    father: "[Bổ sung sau]",
-    mother: "[Bổ sung sau]",
+    father: "Nguyễn Văn Thuận",
+    mother: "Nguyễn Thị Dịu",
     address: "Thôn Lộc An 4, xã Bảo Lâm 2, tỉnh Lâm Đồng"
   },
   bride: {
@@ -81,10 +81,11 @@ window.INVITATION_DATA = {
   },
 
   // 9. KẾT NỐI GOOGLE SHEETS (Lưu RSVP & Lời chúc)
-rsvp: {
-  enabled: true,
-  scriptUrl: "https://script.google.com/macros/s/AKfycby9Qj9ocyTbc-eT-5cIaSayC7CHnBpyOJ3zZnP7XpxT3yOwSVq1-Rz2AtzuERSbLm8QNQ/exec"
-},
+  rsvp: {
+    enabled: true,
+    scriptUrl: "https://script.google.com/macros/s/AKfycby9Qj9ocyTbc-eT-5cIaSayC7CHnBpyOJ3zZnP7XpxT3yOwSVq1-Rz2AtzuERSbLm8QNQ/exec"
+  },
+
   // 10. NÚT TẠO LINK MỜI KHÁCH (?guest=...) Ở CHÂN TRANG
   showLinkBuilder: true,
 

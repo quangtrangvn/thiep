@@ -509,7 +509,7 @@
           await fetch(data.rsvp.scriptUrl, {
             method: "POST",
             mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
         } catch (_) {}
@@ -549,7 +549,7 @@
     function updateLink() {
       const raw = (inp.value || "").trim();
       const base = window.location.origin === "null"
-        ? "https://tenmiencuaban.id.vn/"
+        ? "https://thiepmoi.quangtrang.id.vn/"
         : window.location.origin + window.location.pathname;
       $("generatedLinkOut").value = raw ? base + "?guest=" + encodeURIComponent(raw.replace(/\s+/g, "-")) : base;
     }
