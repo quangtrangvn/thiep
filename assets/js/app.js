@@ -113,6 +113,25 @@
     return guest && guest.trim() ? guest.replace(/[-_+]/g, " ").trim() : "";
   }
 
+  function openInvite() {
+    const overlay = $("introOverlay");
+    if (!overlay || overlay.classList.contains("opened")) return;
+    overlay.classList.add("opened");
+    document.body.classList.remove("intro-locked");
+    setTimeout(() => {
+      overlay.style.display = "none";
+    }, 750);
+
+    if (audioEl && !isPlaying) {
+      audioEl.play().then(() => {
+        isPlaying = true;
+        $("musicBtn").classList.add("playing");
+        $("musicLabel").textContent = "Đang phát";
+      }).catch(() => {});
+    }
+  }
+  window.__openInvite = openInvite;
+
   function initIntroOverlay() {
     const overlay = $("introOverlay");
     const openBtn = $("openInviteBtn");
@@ -129,23 +148,7 @@
     }
 
     document.body.classList.add("intro-locked");
-
-    openBtn.addEventListener("click", () => {
-      overlay.classList.add("opened");
-      document.body.classList.remove("intro-locked");
-      setTimeout(() => {
-        overlay.style.display = "none";
-      }, 780);
-
-      // Kích hoạt nhạc nền hợp lệ ngay sau cú chạm mở thiệp (nếu có file nhạc)
-      if (audioEl && !isPlaying) {
-        audioEl.play().then(() => {
-          isPlaying = true;
-          $("musicBtn").classList.add("playing");
-          $("musicLabel").textContent = "Đang phát";
-        }).catch(() => {});
-      }
-    });
+    openBtn.addEventListener("click", openInvite);
   }
 
   function initGoldShimmer() {
