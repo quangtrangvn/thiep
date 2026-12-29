@@ -133,9 +133,9 @@
     }
 
     // Hai gia đình
-    $("groomParents").textContent = data.groom.father + " & " + data.groom.mother;
+    $("groomParents").textContent = data.groom.father + "\n" + data.groom.mother;
     $("groomAddr").textContent = data.groom.address;
-    $("brideParents").textContent = data.bride.father + " & " + data.bride.mother;
+    $("brideParents").textContent = data.bride.father + "\n" + data.bride.mother;
     $("brideAddr").textContent = data.bride.address;
     $("announcePair").textContent = data.groom.fullName + "  ♥  " + data.bride.fullName;
     $("announceRoles").textContent = data.groom.role + "  •  " + data.bride.role;
