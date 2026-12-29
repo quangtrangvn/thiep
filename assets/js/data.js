@@ -12,23 +12,23 @@ window.INVITATION_DATA = {
   quote: "Trăm năm tình viên mãn, bạc đầu nghĩa phu thê.",
 
   // 2. THÔNG TIN HAI GIA ĐÌNH
-  // Nhà trai: sau này có thông tin bạn vào đúng mục groom này để sửa
+  // Nhà trai: sau này có tên bố mẹ bạn vào sửa 2 dòng father / mother bên dưới
   groom: {
     shortName: "Thành Lợi",
     fullName: "Nguyễn Hữu Thành Lợi",
-    role: "Trưởng nam", // Sửa lại: Thứ nam / Út nam (hoặc để "" nếu không ghi)
+    role: "Trưởng nam",
     father: "Ông [Bổ sung sau]",
     mother: "Bà [Bổ sung sau]",
-    address: "[Địa chỉ nhà trai - bổ sung sau]"
+    address: "Thôn Lộc An 4, xã Bảo Lâm 2, tỉnh Lâm Đồng"
   },
   // Nhà gái
   bride: {
     shortName: "Thúy Vy",
     fullName: "Nguyễn Thúy Vy",
-    role: "Trưởng nữ", // Sửa lại: Thứ nữ / Út nữ (hoặc để "" nếu không ghi)
+    role: "Trưởng nữ",
     father: "Ông Nguyễn Trung Tâm",
     mother: "Bà Nguyễn Thị Kim Liên",
-    address: "[Điền địa chỉ nhà gái]"
+    address: "Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng"
   },
 
   // 3. THỜI GIAN TỔ CHỨC (Sửa lại giờ 09:00 nếu khác)
@@ -41,7 +41,7 @@ window.INVITATION_DATA = {
   // 4. ĐỊA ĐIỂM TỔ CHỨC (Tư gia nhà gái)
   venue: {
     name: "Tư gia nhà gái",
-    address: "[Điền địa chỉ nhà gái]",
+    address: "Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng",
     mapsUrl: "https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA"
   },
 
