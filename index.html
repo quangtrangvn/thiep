@@ -7,7 +7,6 @@
   <meta name="description" content="Trân trọng kính mời quý khách đến chung vui Lễ Đính Hôn cùng gia đình chúng tôi." />
 
   <!-- Thẻ Open Graph hiển thị ảnh đẹp khi gửi link qua Zalo / Messenger -->
-  <!-- Nhớ thay tenmiencuaban.id.vn bằng tên miền thật của bạn -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Thiệp Mời Lễ Đính Hôn" />
   <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi." />
@@ -22,6 +21,22 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <!-- MÀN HÌNH BÌA MỞ THIỆP -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="Mở thiệp đính hôn">
+    <div class="intro-frame">
+      <div class="intro-seal" aria-hidden="true">囍</div>
+      <p class="intro-eyebrow" id="introEyebrow">Trân trọng kính mời</p>
+      <h2 class="intro-title font-serif" id="introTitle">Lễ Đính Hôn</h2>
+      <p class="intro-names font-serif" id="introNames"></p>
+      <p class="intro-guest" id="introGuest"></p>
+      <p class="intro-date" id="introDate"></p>
+      <button type="button" class="intro-open-btn" id="openInviteBtn">Mở thiệp</button>
+    </div>
+  </div>
+
+  <!-- LỚP NHŨ VÀNG MẢNH Ở NỀN -->
+  <div class="shimmer-layer" id="shimmerLayer" aria-hidden="true"></div>
+
   <main class="page-shell">
     <!-- 1. MÀN HÌNH MỞ ĐẦU -->
     <section class="card hero-card" id="top">
@@ -35,25 +50,25 @@
         </div>
 
         <div class="couple-names font-serif">
-          <span id="heroGroom">[Tên Chú Rể]</span>
+          <span id="heroGroom"></span>
           <span class="amp">&amp;</span>
-          <span id="heroBride">[Tên Cô Dâu]</span>
+          <span id="heroBride"></span>
         </div>
 
         <div class="hero-cover-wrap" id="heroCoverWrap"></div>
 
         <div class="hero-date-pill">
-          <span id="heroDayTime">Thứ Bảy, 09:00</span>
+          <span id="heroDayTime"></span>
           <span aria-hidden="true">•</span>
-          <strong id="heroSolarDate">20 / 03 / 2027</strong>
+          <strong id="heroSolarDate"></strong>
         </div>
-        <p class="hero-lunar" id="heroLunarDate">Nhằm ngày 13 tháng 02 năm Đinh Mùi</p>
+        <p class="hero-lunar" id="heroLunarDate"></p>
         <p class="hero-quote font-serif" id="heroQuote"></p>
       </div>
     </section>
 
     <!-- 2. HAI GIA ĐÌNH -->
-    <section class="card card-ornament" id="families">
+    <section class="card card-ornament reveal" id="families">
       <p class="section-eyebrow">Hai bên gia đình</p>
       <h2 class="section-title font-serif">Trân Trọng Báo Tin</h2>
       <div class="divider-ornament" aria-hidden="true">✦</div>
@@ -61,12 +76,12 @@
       <div class="families-grid">
         <div class="family-box">
           <p class="family-label">Nhà trai</p>
-          <p class="family-parents" id="groomParents"></p>
+          <div class="family-parents" id="groomParents"></div>
           <p class="family-address" id="groomAddr"></p>
         </div>
         <div class="family-box">
           <p class="family-label">Nhà gái</p>
-          <p class="family-parents" id="brideParents"></p>
+          <div class="family-parents" id="brideParents"></div>
           <p class="family-address" id="brideAddr"></p>
         </div>
       </div>
@@ -79,7 +94,7 @@
     </section>
 
     <!-- 3. ĐẾM NGƯỢC -->
-    <section class="card" id="countdown">
+    <section class="card reveal" id="countdown">
       <p class="section-eyebrow">Save the date</p>
       <h2 class="section-title font-serif">Đếm Ngược Ngày Vui</h2>
       <div class="divider-ornament" aria-hidden="true">✦</div>
@@ -106,7 +121,7 @@
     </section>
 
     <!-- 4. LỊCH TRÌNH & BẢN ĐỒ -->
-    <section class="card" id="schedule">
+    <section class="card reveal" id="schedule">
       <p class="section-eyebrow">Chương trình &amp; Địa điểm</p>
       <h2 class="section-title font-serif">Lịch Trình Buổi Lễ</h2>
       <div class="divider-ornament" aria-hidden="true">✦</div>
@@ -128,7 +143,7 @@
     </section>
 
     <!-- 5. ALBUM ẢNH -->
-    <section class="card" id="album">
+    <section class="card reveal" id="album">
       <p class="section-eyebrow">Kỷ niệm</p>
       <h2 class="section-title font-serif">Khoảnh Khắc Đáng Nhớ</h2>
       <div class="divider-ornament" aria-hidden="true">✦</div>
@@ -136,7 +151,7 @@
     </section>
 
     <!-- 6. XÁC NHẬN THAM DỰ & LỜI CHÚC -->
-    <section class="card card-ornament" id="rsvpSection">
+    <section class="card card-ornament reveal" id="rsvpSection">
       <p class="section-eyebrow">RSVP &amp; Sổ lưu bút</p>
       <h2 class="section-title font-serif">Xác Nhận &amp; Gửi Lời Chúc</h2>
       <div class="divider-ornament" aria-hidden="true">✦</div>
@@ -170,7 +185,7 @@
 
         <div class="form-group">
           <label class="form-label" for="rsvpMessage">Lời chúc gửi hai bạn</label>
-          <textarea class="form-control" id="rsvpMessage" rows="3" placeholder="Gửi lời chúc tốt đẹp đến đôi uyên ương..."></textarea>
+          <textarea class="form-control" id="rsvpMessage" rows="3" placeholder="Gửi lời chúc tốt đẹp đến hai bạn..."></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary" id="rsvpSubmitBtn" style="width: 100%;">
@@ -181,8 +196,8 @@
       <div class="wishes-list" id="wishesList"></div>
     </section>
 
-    <!-- MÃ QR MỪNG CƯỚI (Ẩn mặc định cho đám hỏi, bật trong data.js khi cần) -->
-    <section class="card" id="qrSection">
+    <!-- MÃ QR MỪNG (Ẩn mặc định cho đám hỏi, bật trong data.js khi cần) -->
+    <section class="card reveal" id="qrSection">
       <p class="section-eyebrow">Chúc phúc</p>
       <h2 class="section-title font-serif" id="qrTitle">Hộp quà chúc phúc</h2>
       <p class="countdown-status" id="qrSubtitle" style="margin-top: -10px; margin-bottom: 16px;"></p>
@@ -190,7 +205,7 @@
     </section>
 
     <!-- 7. CHÂN TRANG -->
-    <footer class="card footer-card">
+    <footer class="card footer-card reveal">
       <h2 class="footer-thanks font-serif">Xin Chân Thành Cảm Ơn</h2>
       <p class="footer-sub">Sự hiện diện của quý khách là niềm vinh hạnh lớn của gia đình hai bên.</p>
       <div class="btn-row">
