@@ -6,6 +6,9 @@
 
   const $ = (id) => document.getElementById(id);
   const STORAGE_KEY = "thiep_dam_hoi_wishes_v1";
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   let countdownTimer = null;
   let toastTimer = null;
   let audioEl = null;
@@ -104,6 +107,139 @@
     return wrap;
   }
 
+  function getGuestFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const guest = params.get("guest");
+    return guest && guest.trim() ? guest.replace(/[-_+]/g, " ").trim() : "";
+  }
+
+  function initIntroOverlay() {
+    const overlay = $("introOverlay");
+    const openBtn = $("openInviteBtn");
+    if (!overlay || !openBtn) return;
+
+    $("introTitle").textContent = data.eventTitle;
+    $("introNames").textContent = data.groom.shortName + "  &  " + data.bride.shortName;
+    $("introDate").textContent = data.solarDateText;
+
+    const guestName = getGuestFromUrl();
+    if (guestName) {
+      $("introGuest").textContent = "Kính mời: " + guestName;
+      $("introGuest").classList.add("visible");
+    }
+
+    document.body.classList.add("intro-locked");
+
+    openBtn.addEventListener("click", () => {
+      overlay.classList.add("opened");
+      document.body.classList.remove("intro-locked");
+      setTimeout(() => {
+        overlay.style.display = "none";
+      }, 780);
+
+      // Kích hoạt nhạc nền hợp lệ ngay sau cú chạm mở thiệp (nếu có file nhạc)
+      if (audioEl && !isPlaying) {
+        audioEl.play().then(() => {
+          isPlaying = true;
+          $("musicBtn").classList.add("playing");
+          $("musicLabel").textContent = "Đang phát";
+        }).catch(() => {});
+      }
+    });
+  }
+
+  function initGoldShimmer() {
+    if (prefersReducedMotion) return;
+    const layer = $("shimmerLayer");
+    if (!layer) return;
+
+    const count = 12;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement("span");
+      dot.className = "shimmer-dot";
+      const size = (3 + Math.random() * 3).toFixed(1);
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.left = (Math.random() * 100).toFixed(1) + "%";
+      dot.style.animationDuration = (11 + Math.random() * 9).toFixed(1) + "s";
+      dot.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+      layer.appendChild(dot);
+    }
+  }
+
+  function initScrollReveal() {
+    const nodes = document.querySelectorAll(".reveal");
+    if (!nodes.length) return;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      nodes.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    nodes.forEach((el) => observer.observe(el));
+  }
+
+  function celebrateGoldDust() {
+    if (prefersReducedMotion) return;
+    const canvas = document.createElement("canvas");
+    canvas.style.position = "fixed";
+    canvas.style.inset = "0";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.pointerEvents = "none";
+    canvas.style.zIndex = "90";
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    const colors = ["#b88a44", "#e5cfa3", "#7a1c1c", "#d9b471"];
+    const particles = Array.from({ length: 28 }, () => ({
+      x: canvas.width * (0.3 + Math.random() * 0.4),
+      y: canvas.height * 0.65,
+      vx: (Math.random() - 0.5) * 4.2,
+      vy: -(4 + Math.random() * 4.5),
+      size: 2.5 + Math.random() * 3,
+      alpha: 1,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    const start = performance.now();
+    function frame(now) {
+      const elapsed = now - start;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.alpha = Math.max(0, 1 - elapsed / 1200);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (elapsed < 1200) {
+        requestAnimationFrame(frame);
+      } else {
+        canvas.remove();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
   function renderHeroAndInfo() {
     document.title = data.eventTitle + " — " + data.groom.shortName + " & " + data.bride.shortName;
 
@@ -116,18 +252,14 @@
     $("heroLunarDate").textContent = data.lunarDateText;
     $("heroQuote").textContent = "“" + data.quote + "”";
 
-    // Cá nhân hóa tên khách mời qua URL ?guest=...
-    const params = new URLSearchParams(window.location.search);
-    const guest = params.get("guest");
-    if (guest && guest.trim()) {
-      const cleanName = guest.replace(/[-_+]/g, " ").trim();
-      $("guestNameText").textContent = cleanName;
+    const guestName = getGuestFromUrl();
+    if (guestName) {
+      $("guestNameText").textContent = guestName;
       $("guestBanner").classList.add("visible");
       const nameInput = $("rsvpName");
-      if (nameInput && !nameInput.value) nameInput.value = cleanName;
+      if (nameInput && !nameInput.value) nameInput.value = guestName;
     }
 
-    // Ảnh bìa
     const coverWrap = $("heroCoverWrap");
     coverWrap.innerHTML = "";
     if (data.photos.cover) {
@@ -143,15 +275,26 @@
       coverWrap.appendChild(createPlaceholderNode("Ảnh bìa cặp đôi", "Thêm ảnh vào assets/images/cover.webp"));
     }
 
-    // Hai gia đình (mỗi người 1 dòng riêng)
     renderParentLines("groomParents", data.groom.father, data.groom.mother);
     $("groomAddr").textContent = data.groom.address;
     renderParentLines("brideParents", data.bride.father, data.bride.mother);
     $("brideAddr").textContent = data.bride.address;
-    $("announcePair").textContent = data.groom.fullName + "  ♥  " + data.bride.fullName;
+
+    const pairEl = $("announcePair");
+    pairEl.innerHTML = "";
+    const gSpan = document.createElement("span");
+    gSpan.textContent = data.groom.fullName;
+    const heart = document.createElement("span");
+    heart.className = "heart-beat";
+    heart.textContent = "♥";
+    const bSpan = document.createElement("span");
+    bSpan.textContent = data.bride.fullName;
+    pairEl.appendChild(gSpan);
+    pairEl.appendChild(heart);
+    pairEl.appendChild(bSpan);
+
     $("announceRoles").textContent = [data.groom.role, data.bride.role].filter(Boolean).join("  •  ");
 
-    // Địa điểm
     $("venueName").textContent = data.venue.name;
     $("venueAddr").textContent = data.venue.address;
     $("mapsLink").href = data.venue.mapsUrl;
@@ -415,6 +558,7 @@
           wishes.unshift(payload);
           renderWishes(wishes);
           $("rsvpMessage").value = "";
+          celebrateGoldDust();
           showToast("Đã gửi xác nhận & lời chúc. Cảm ơn bạn!");
         } catch (_) {
           showToast("Không gửi được lúc này, vui lòng thử lại sau.");
@@ -424,6 +568,7 @@
         saveLocalWishes(wishes);
         renderWishes(wishes);
         $("rsvpMessage").value = "";
+        celebrateGoldDust();
         showToast("Đã lưu xác nhận thành công (chế độ xem trước)!");
       }
 
@@ -528,13 +673,16 @@
     });
   }
 
+  initMusic();
   renderHeroAndInfo();
+  initIntroOverlay();
   renderSchedule();
   renderGallery();
   startCountdown();
   initRSVP();
   initGiftQR();
-  initMusic();
   initModals();
   initBackToTop();
+  initGoldShimmer();
+  initScrollReveal();
 })();
