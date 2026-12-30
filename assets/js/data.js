@@ -10,15 +10,15 @@ window.INVITATION_DATA = {
   groom: {
     shortName: "Thành Lợi",
     fullName: "Nguyễn Hữu Thành Lợi",
-    role: "TRƯỞNG NAM",
+    role: "ÚT NAM",
     father: "Nguyễn Văn Thuận",
-    mother: "Nguyễn Thị Dịu",
+    mother: "Nguyễn Thị Diệu",
     address: "Thôn Lộc An 4, xã Bảo Lâm 2, tỉnh Lâm Đồng"
   },
   bride: {
     shortName: "Thúy Vy",
     fullName: "Nguyễn Thúy Vy",
-    role: "TRƯỞNG NỮ",
+    role: "THỨ NỮ",
     father: "Nguyễn Trung Tâm",
     mother: "Nguyễn Thị Kim Liên",
     address: "Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng"
@@ -31,7 +31,7 @@ window.INVITATION_DATA = {
   welcomeTime: "08:30",
   ceremonyTime: "09:00",
   solarDateText: "17 / 01 / 2027",
-  lunarDateText: "TỨC NGÀY 10 THÁNG 12 NĂM BÍNH NGỌ",
+  lunarDateText: "NHẰM NGÀY 10 THÁNG 12 NĂM BÍNH NGỌ",
 
   // 4. ĐỊA ĐIỂM TỔ CHỨC (Tư gia nhà gái)
   venue: {
