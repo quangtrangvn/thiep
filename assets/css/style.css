@@ -1315,3 +1315,27 @@ body.intro-locked {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* HOA GÓC DƯỚI TRÁI THẺ SỔ LƯU BÚT / RSVP */
+.rsvp-card-floral {
+  position: relative;
+  overflow: visible;
+}
+.floral-corner-rsvp {
+  position: absolute;
+  bottom: -24px;
+  left: -34px;
+  width: 122px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 8px 14px rgba(50, 7, 10, 0.22));
+}
+@media (max-width: 480px) {
+  .floral-corner-rsvp {
+    width: 96px;
+    left: -20px;
+    bottom: -18px;
+  }
+}

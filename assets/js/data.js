@@ -31,7 +31,7 @@ window.INVITATION_DATA = {
   welcomeTime: "08:30",
   ceremonyTime: "09:00",
   solarDateText: "17 / 01 / 2027",
-  lunarDateText: "NHẰM NGÀY 10 THÁNG 12 NĂM BÍNH NGỌ",
+  lunarDateText: "TỨC NGÀY 10 THÁNG 12 NĂM BÍNH NGỌ",
 
   // 4. ĐỊA ĐIỂM TỔ CHỨC (Tư gia nhà gái)
   venue: {
@@ -93,7 +93,7 @@ window.INVITATION_DATA = {
     {
       name: "Gia đình & Bạn bè",
       attendance: "Tham dự",
-      message: "Chúc Thành Lợi và Thúy Vy có một lễ đính hôn thật ấm cúng và viên mãn!"
+      message: "Chúc Thúy Vy và Thành Lợi có một lễ đính hôn thật ấm cúng và viên mãn!"
     }
   ]
 };

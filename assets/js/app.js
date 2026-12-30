@@ -77,7 +77,7 @@
     const overlay = $("introOverlay");
     if (!overlay) return;
     $("introTitle").textContent = data.eventTitle;
-    $("introNames").textContent = data.groom.shortName + "  &  " + data.bride.shortName;
+    $("introNames").textContent = data.bride.shortName + "  &  " + data.groom.shortName;
     $("introDate").textContent = data.solarDateText;
     const guest = getGuestFromUrl();
     if (guest) {
@@ -183,7 +183,7 @@
   }
 
   function renderMain() {
-    document.title = data.eventTitle + " — " + data.groom.shortName + " & " + data.bride.shortName;
+    document.title = data.eventTitle + " — " + data.bride.shortName + " & " + data.groom.shortName;
     $("heroGroom").textContent = data.groom.shortName;
     $("heroBride").textContent = data.bride.shortName;
 
@@ -199,7 +199,7 @@
     if (data.photos.cover) {
       const img = document.createElement("img");
       img.src = data.photos.cover;
-      img.alt = data.groom.shortName + " & " + data.bride.shortName;
+      img.alt = data.bride.shortName + " & " + data.groom.shortName;
       photoWrap.innerHTML = "";
       photoWrap.appendChild(img);
     }
@@ -414,7 +414,7 @@
         "BEGIN:VEVENT",
         "DTSTART:" + toICS(start),
         "DTEND:" + toICS(end),
-        "SUMMARY:" + data.eventTitle + " - " + data.groom.shortName + " & " + data.bride.shortName,
+        "SUMMARY:" + data.eventTitle + " - " + data.bride.shortName + " & " + data.groom.shortName,
         "LOCATION:" + data.venue.address,
         "DESCRIPTION:Google Maps: " + data.venue.mapsUrl,
         "END:VEVENT",
