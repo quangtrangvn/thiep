@@ -76,7 +76,7 @@ window.INVITATION_DATA = {
   // 8. NHẠC NỀN
   music: {
     enabled: true,
-    src: "assets/audio/wedding-music.mp3",
+    src: "assets/audio/wedding-music.mp3?v=11",
     title: "Nhạc nền lễ đính hôn"
   },
 
