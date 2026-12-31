@@ -64,14 +64,30 @@
     }, 850);
 
     if (audioEl && !isPlaying) {
-      audioEl.play().then(() => {
-        isPlaying = true;
-        $("musicBtn").classList.add("playing");
-        $("musicLabel").textContent = "Đang phát";
-      }).catch(() => {});
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          syncMusicUi(true);
+        }).catch(() => {
+          syncMusicUi(false);
+        });
+      }
     }
   }
   window.__openInvite = openInvite;
+
+  function syncMusicUi(playing) {
+    isPlaying = Boolean(playing);
+    const btn = $("musicBtn");
+    const label = $("musicLabel");
+    if (btn) {
+      btn.classList.toggle("playing", isPlaying);
+      btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+    }
+    if (label) {
+      label.textContent = isPlaying ? "Đang phát" : "Bật nhạc";
+    }
+  }
 
   function initIntro() {
     const overlay = $("introOverlay");
@@ -561,30 +577,56 @@
 
   function initMusic() {
     const btn = $("musicBtn");
+    const tagEl = $("bgMusic");
     if (!data.music || !data.music.enabled) {
-      btn.style.display = "none";
+      if (btn) btn.style.display = "none";
       return;
     }
-    if (data.music.src) {
+    if (tagEl) {
+      audioEl = tagEl;
+      audioEl.loop = true;
+      audioEl.preload = "metadata";
+      if (data.music.src) {
+        const sourceEl = audioEl.querySelector("source");
+        if (sourceEl) {
+          if (sourceEl.getAttribute("src") !== data.music.src) {
+            sourceEl.setAttribute("src", data.music.src);
+            audioEl.load();
+          }
+        } else if (audioEl.getAttribute("src") !== data.music.src) {
+          audioEl.setAttribute("src", data.music.src);
+        }
+      }
+    } else if (data.music.src) {
       audioEl = new Audio(data.music.src);
       audioEl.loop = true;
+      audioEl.preload = "metadata";
     }
+
+    if (audioEl) {
+      audioEl.addEventListener("play", () => syncMusicUi(true));
+      audioEl.addEventListener("pause", () => syncMusicUi(false));
+      audioEl.addEventListener("ended", () => syncMusicUi(false));
+    }
+
     btn.addEventListener("click", () => {
       if (!audioEl) {
-        showToast("Thêm file nhạc vào assets/audio/bg-music.mp3 và khai báo trong data.js nhé.");
+        showToast("Thêm file nhạc vào assets/audio/wedding-music.mp3 và khai báo trong data.js nhé.");
         return;
       }
-      if (isPlaying) {
+      if (isPlaying || !audioEl.paused) {
         audioEl.pause();
-        isPlaying = false;
-        btn.classList.remove("playing");
-        $("musicLabel").textContent = "Bật nhạc";
+        syncMusicUi(false);
       } else {
-        audioEl.play().then(() => {
-          isPlaying = true;
-          btn.classList.add("playing");
-          $("musicLabel").textContent = "Đang phát";
-        }).catch(() => {});
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            syncMusicUi(true);
+          }).catch(() => {
+            syncMusicUi(false);
+            showToast("Không thể phát nhạc trên trình duyệt này, vui lòng chạm lại.");
+          });
+        }
       }
     });
   }
