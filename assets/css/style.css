@@ -1290,9 +1290,9 @@ body.intro-locked .music-fab {
 }
 
 /* Mobile polish */
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .page-shell {
-    padding: 18px 16px 80px;
+    padding: 18px 18px 80px;
   }
   .music-fab {
     right: 12px;
@@ -1302,23 +1302,34 @@ body.intro-locked .music-fab {
     gap: 5px;
   }
   .burgundy-card {
-    padding: 34px 18px 32px;
+    padding: 32px 16px 32px;
+  }
+  .burgundy-card > :not(.floral-edge) {
+    position: relative;
+    z-index: 3;
   }
   .floral-edge {
-    width: 108px;
+    width: clamp(74px, 21vw, 94px);
+    z-index: 2;
   }
   .floral-edge-right {
-    right: -34px;
+    right: -18px;
+    top: 46%;
+    transform: translateY(-50%);
   }
   .floral-edge-left {
-    left: -34px;
+    left: -18px;
+    top: 26%;
+    transform: translateY(-50%) scaleX(-1);
   }
   .floral-edge-right-low {
-    right: -32px;
+    right: -18px;
+    top: 72%;
+    transform: translateY(-50%);
   }
   .env-floral-left {
-    left: -28px;
-    width: 112px;
+    left: -24px;
+    width: 108px;
   }
   .ref-parent-line {
     font-size: 12px;
@@ -1327,10 +1338,32 @@ body.intro-locked .music-fab {
     font-size: 9.8px;
   }
   .ref-person-name {
-    font-size: 30px;
+    font-size: clamp(22px, 6.2vw, 28px);
+    padding: 0 28px;
+  }
+  .ref-date-split {
+    gap: 12px;
   }
   .ref-date-big {
-    font-size: 44px;
+    font-size: 42px;
+  }
+  .ref-lunar {
+    font-size: 10.5px;
+    padding: 0 24px;
+  }
+  .ref-countdown-line {
+    font-size: 15px;
+    padding: 0 22px;
+  }
+  .cream-calendar {
+    position: relative;
+    z-index: 3;
+    padding: 16px 12px 14px;
+  }
+  .ct-title {
+    font-size: 13px;
+    padding-left: 14px;
+    padding-right: 34px;
   }
   .hero-name-line {
     font-size: 34px;
@@ -1356,10 +1389,13 @@ body.intro-locked .music-fab {
   z-index: 4;
   filter: drop-shadow(0 8px 14px rgba(50, 7, 10, 0.22));
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
+  .rsvp-card-floral {
+    padding-bottom: 56px;
+  }
   .floral-corner-rsvp {
-    width: 96px;
-    left: -20px;
-    bottom: -18px;
+    width: 82px;
+    left: -16px;
+    bottom: -22px;
   }
 }
