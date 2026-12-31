@@ -292,7 +292,17 @@
     // Bản đồ & địa chỉ
     $("mapVenueTitle").textContent = data.venue.name;
     $("mapVenueAddr").textContent = data.venue.address;
-    $("mapsLink").href = data.venue.mapsUrl;
+    if ($("mapFloatAddr")) $("mapFloatAddr").textContent = "Tư gia nhà gái — " + data.venue.address;
+    ["mapsLink", "mapBgLink", "mapOpenPill", "mapDirIconBtn"].forEach((id) => {
+      if ($(id)) $(id).href = data.venue.mapsUrl;
+    });
+    if ($("venuePhotoBtn")) {
+      $("venuePhotoBtn").addEventListener("click", () => {
+        $("lightboxImg").src = "assets/images/venue-house.jpg";
+        $("lightboxCaption").textContent = "Gia đình Tâm Liên — " + data.venue.address;
+        $("lightboxModal").classList.add("open");
+      });
+    }
     $("copyAddrBtn").addEventListener("click", () => {
       copyText(data.venue.address, "Đã sao chép địa chỉ tổ chức!");
     });

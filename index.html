@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Ms+Madi&family=The+Nautigal:wght@400;700&family=Viaoda+Libre&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=13" />
+  <link rel="stylesheet" href="assets/css/style.css?v=14" />
 </head>
 <body>
   <!-- MÀN HÌNH BÌA MỞ THIỆP (MINIMALISM ĐỎ ĐẬM) -->
@@ -75,9 +75,33 @@
         <div class="guest-pill" id="guestPill"></div>
 
         <div class="envelope-stage">
-          <img class="env-floral-left dr-float" src="assets/images/floral.png" alt="" aria-hidden="true" />
-          <div class="env-back"></div>
-          <div class="env-photo-card dr-float-slow">
+          <!-- Lớp 1: Mặt sau phong bì nhung đỏ + nắp mở viền ren -->
+          <div class="env-back" aria-hidden="true">
+            <svg class="env-back-svg" viewBox="0 0 340 330" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="envBackGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4e1015" />
+                  <stop offset="48%" stop-color="#3a0a0e" />
+                  <stop offset="100%" stop-color="#270508" />
+                </linearGradient>
+                <linearGradient id="envFlapInnerGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#5d141b" />
+                  <stop offset="50%" stop-color="#430c11" />
+                  <stop offset="100%" stop-color="#32080b" />
+                </linearGradient>
+              </defs>
+              <!-- Nắp tam giác mở bên trên -->
+              <path d="M0,122 L170,4 L340,122 Z" fill="url(#envFlapInnerGrad)" />
+              <!-- Đường viền ren lượn sóng mềm bên trong nắp phong bì -->
+              <path d="M8,120 L170,12 L332,120" fill="none" stroke="rgba(229,207,163,0.22)" stroke-width="1.5" stroke-dasharray="3 4" />
+              <path d="M16,120 L170,20 L324,120" fill="none" stroke="rgba(30,4,6,0.55)" stroke-width="4" stroke-dasharray="5 3" />
+              <!-- Thân sau phong bì -->
+              <rect x="0" y="120" width="340" height="210" rx="3" fill="url(#envBackGrad)" />
+            </svg>
+          </div>
+
+          <!-- Lớp 2: Ảnh cặp đôi nghiêng lồng sâu trong phong bì -->
+          <div class="env-photo-card">
             <div class="env-photo-inner" id="envPhotoInner">
               <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -88,11 +112,47 @@
               <span class="ph-badge">Bổ sung sau</span>
             </div>
           </div>
-          <div class="env-front">
-            <div class="env-flap-left"></div>
-            <div class="env-flap-right"></div>
-            <div class="env-flap-bottom"></div>
+
+          <!-- Lớp 3: Cụm hoa mẫu đơn nằm trong khe phong bì, đè nhẹ mép trái ảnh -->
+          <img class="env-floral-left" src="assets/images/floral.png" alt="" aria-hidden="true" />
+
+          <!-- Lớp 4: Mặt trước phong bì nhung đỏ (2 vạt chéo + vạt đáy hình thang) -->
+          <div class="env-front" aria-hidden="true">
+            <svg class="env-front-svg" viewBox="0 0 340 212" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="envLeftFlap" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#60161d" />
+                  <stop offset="55%" stop-color="#4c1016" />
+                  <stop offset="100%" stop-color="#3c0b10" />
+                </linearGradient>
+                <linearGradient id="envRightFlap" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5a141a" />
+                  <stop offset="55%" stop-color="#470e13" />
+                  <stop offset="100%" stop-color="#38090d" />
+                </linearGradient>
+                <linearGradient id="envBottomFlap" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#59141b" />
+                  <stop offset="45%" stop-color="#4c1015" />
+                  <stop offset="100%" stop-color="#3b0a0f" />
+                </linearGradient>
+                <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="125%">
+                  <feDropShadow dx="0" dy="-2" stdDeviation="3.5" flood-color="#190305" flood-opacity="0.48" />
+                </filter>
+              </defs>
+              <!-- Vạt trái -->
+              <polygon points="0,0 156,112 0,212" fill="url(#envLeftFlap)" />
+              <!-- Vạt phải -->
+              <polygon points="340,0 184,112 340,212" fill="url(#envRightFlap)" />
+              <!-- Vạt đáy hình thang giống mẫu -->
+              <polygon points="0,212 134,102 206,102 340,212" fill="url(#envBottomFlap)" filter="url(#flapShadow)" />
+              <!-- Đường gân gấp nhung tinh tế -->
+              <polyline points="0,212 134,102 206,102 340,212" fill="none" stroke="rgba(229,207,163,0.16)" stroke-width="1" />
+              <line x1="0" y1="1" x2="136" y2="102" stroke="rgba(229,207,163,0.12)" stroke-width="1" />
+              <line x1="340" y1="1" x2="204" y2="102" stroke="rgba(229,207,163,0.12)" stroke-width="1" />
+            </svg>
           </div>
+
+          <!-- Lớp 5: Con dấu sáp trái tim vàng đồng -->
           <img class="env-wax-seal" src="assets/images/wax-seal.png" alt="" aria-hidden="true" />
         </div>
 
@@ -229,19 +289,52 @@
         <img class="castle-bg castle-bg-loc" src="assets/images/castle-watermark.jpg" alt="" aria-hidden="true" />
 
         <h2 class="section-heading">BUỔI LỄ TỔ CHỨC TẠI</h2>
-        <div class="map-card">
-          <p class="map-venue-title" id="mapVenueTitle">TƯ GIA NHÀ GÁI</p>
-          <p class="map-venue-addr font-lora" id="mapVenueAddr">Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng</p>
-          <div class="btn-row">
-            <a class="btn-dir-link btn-dir-primary" id="mapsLink" href="https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA" target="_blank" rel="noopener noreferrer">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M22 2L11 13" />
-                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
-              </svg>
-              Chỉ đường Google Maps
-            </a>
-            <button type="button" class="btn-dir-link" id="copyAddrBtn">Sao chép địa chỉ</button>
+        <p class="loc-venue-title" id="mapVenueTitle">TƯ GIA NHÀ GÁI</p>
+        <p class="loc-venue-addr font-lora" id="mapVenueAddr">Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng</p>
+
+        <div class="map-showcase">
+          <a class="map-bg-link" id="mapBgLink" href="https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA" target="_blank" rel="noopener noreferrer" aria-label="Mở bản đồ chỉ đường trên Google Maps">
+            <img class="map-bg-img" src="assets/images/map-location.jpg" alt="Bản đồ vị trí Gia đình Tâm Liên — Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng" loading="lazy" />
+          </a>
+
+          <!-- Hộp thông tin nổi góc trên trái giống Google Maps mẫu -->
+          <div class="map-float-card">
+            <p class="map-float-name">Gia đình Tâm Liên</p>
+            <p class="map-float-addr" id="mapFloatAddr">Tư gia nhà gái — Thôn 15, xã Hòa Ninh, tỉnh Lâm Đồng</p>
+            <div class="map-float-actions">
+              <a class="map-open-pill" id="mapOpenPill" href="https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA" target="_blank" rel="noopener noreferrer">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                Mở trong Maps
+              </a>
+              <a class="map-dir-icon-btn" id="mapDirIconBtn" href="https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA" target="_blank" rel="noopener noreferrer" aria-label="Chỉ đường">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z" />
+                </svg>
+              </a>
+            </div>
           </div>
+
+          <!-- Ảnh thực tế nhà gái ở góc dưới trái (bấm xem phóng to) -->
+          <button type="button" class="map-house-thumb" id="venuePhotoBtn" aria-label="Xem ảnh thực tế Tư gia nhà gái">
+            <img src="assets/images/venue-house.jpg" alt="Ảnh thực tế Gia đình Tâm Liên" loading="lazy" />
+            <span class="map-house-cap">Ảnh nhà</span>
+          </button>
+        </div>
+
+        <div class="map-bottom-actions">
+          <a class="map-direct-link font-lora" id="mapsLink" href="https://maps.app.goo.gl/HEqTyED7ZnbiKLGAA" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M22 2L11 13" />
+              <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+            Chỉ đường
+          </a>
+          <span class="map-action-dot" aria-hidden="true">•</span>
+          <button type="button" class="map-copy-link font-lora" id="copyAddrBtn">Sao chép địa chỉ</button>
         </div>
 
         <div class="dress-wrap" id="dressWrap">
@@ -360,7 +453,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=13"></script>
-  <script src="assets/js/app.js?v=13"></script>
+  <script src="assets/js/data.js?v=14"></script>
+  <script src="assets/js/app.js?v=14"></script>
 </body>
 </html>

@@ -515,70 +515,48 @@ body.intro-locked {
 
 .envelope-stage {
   position: relative;
-  width: 320px;
-  max-width: 86vw;
-  height: 316px;
-  margin: 28px auto 30px;
+  width: 344px;
+  max-width: 88vw;
+  height: 368px;
+  margin: 22px auto 26px;
+  clip-path: inset(-120px -120px 0px -120px);
 }
 
-.env-floral-left {
-  position: absolute;
-  left: -34px;
-  top: -26px;
-  width: 146px;
-  z-index: 4;
-  pointer-events: none;
-  filter: drop-shadow(3px 5px 8px rgba(40, 7, 10, 0.25));
-  animation: envFlowerFloat 6s ease-in-out infinite;
-}
-
-@keyframes envFlowerFloat {
-  0%, 100% { transform: rotate(-16deg) translateY(0px); }
-  50% { transform: rotate(-16deg) translateY(-6px); }
-}
-
-/* Mặt sau phong bì */
+/* Lớp 1: Mặt sau phong bì + nắp mở viền ren */
 .env-back {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 204px;
-  background: linear-gradient(180deg, #420c11 0%, #2e070a 100%);
-  border-radius: 4px;
-  box-shadow: 0 20px 38px rgba(50, 7, 10, 0.26);
+  height: 332px;
   z-index: 1;
+  filter: drop-shadow(0 18px 34px rgba(50, 7, 10, 0.25));
 }
 
-.env-back::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -84px;
-  height: 86px;
-  background: linear-gradient(180deg, #561218 0%, #440d12 100%);
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+.env-back-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-/* Ảnh cặp đôi nghiêng ló ra khỏi phong bì */
+/* Lớp 2: Ảnh cặp đôi lớn nghiêng lồng sâu vào phong bì */
 .env-photo-card {
   position: absolute;
   right: 12px;
-  top: -2px;
-  width: 204px;
-  height: 244px;
+  top: 16px;
+  width: 222px;
+  height: 286px;
   background: #ffffff;
-  padding: 7px 7px 14px;
-  border-radius: 3px;
-  box-shadow: 3px 6px 20px rgba(40, 12, 12, 0.25);
-  z-index: 3;
+  padding: 8px 8px 14px;
+  border-radius: 2px;
+  box-shadow: 2px 6px 20px rgba(32, 6, 8, 0.26);
+  z-index: 2;
   animation: photoTiltFloat 6.5s ease-in-out infinite;
 }
 
 @keyframes photoTiltFloat {
-  0%, 100% { transform: rotate(9deg) translateY(0px); }
-  50% { transform: rotate(9deg) translateY(-6px); }
+  0%, 100% { transform: rotate(11deg) translateY(0px); }
+  50% { transform: rotate(11deg) translateY(-5px); }
 }
 
 .env-photo-inner {
@@ -592,7 +570,7 @@ body.intro-locked {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 14px;
+  padding: 14px 12px 44px;
   gap: 6px;
   color: var(--burgundy);
 }
@@ -604,6 +582,55 @@ body.intro-locked {
   display: block;
 }
 
+/* Lớp 3: Cụm hoa mẫu đơn to nằm gọn trong khe phong bì — hiện trọn cả 2 bông mẫu đơn đỏ, hoa kem & cành quả giống mẫu */
+.env-floral-left {
+  position: absolute;
+  left: -4px;
+  top: -72px;
+  width: 170px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(3px 5px 8px rgba(32, 6, 8, 0.28));
+  animation: envFlowerFloat 6s ease-in-out infinite;
+}
+
+@keyframes envFlowerFloat {
+  0%, 100% { transform: rotate(-10deg) translateY(0px); }
+  50% { transform: rotate(-10deg) translateY(-5px); }
+}
+
+/* Lớp 4: Mặt trước phong bì nhung đỏ (che gọn chân hoa & chân ảnh) */
+.env-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 214px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.env-front-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Lớp 5: Con dấu sáp trái tim vàng đồng ngay đỉnh vạt đáy */
+.env-wax-seal {
+  position: absolute;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.38));
+}
+
+/* Placeholder chung cho ảnh chưa có */
 .ph-icon {
   width: 28px;
   height: 28px;
@@ -628,54 +655,6 @@ body.intro-locked {
   font-weight: 500;
   letter-spacing: 0.04em;
   color: rgba(81, 20, 25, 0.78);
-}
-
-/* Vạt trước phong bì */
-.env-front {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 186px;
-  z-index: 5;
-  pointer-events: none;
-  overflow: hidden;
-  border-radius: 0 0 4px 4px;
-}
-
-.env-flap-left {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #62151c 0%, #480e13 100%);
-  clip-path: polygon(0 0, 52% 54%, 0 100%);
-}
-
-.env-flap-right {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(225deg, #5c1319 0%, #3f0a0f 100%);
-  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
-}
-
-.env-flap-bottom {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #511419 0%, #39090d 100%);
-  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.28);
-}
-
-.env-wax-seal {
-  position: absolute;
-  left: 50%;
-  bottom: 74px;
-  transform: translateX(-50%);
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  z-index: 6;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
 }
 
 /* Tên cặp đôi dưới phong bì (Viaoda Libre + chữ & Nautigal chìm lớn) */
@@ -1230,35 +1209,207 @@ body.intro-locked {
 }
 
 /* =========================================================================
-   5. ĐỊA ĐIỂM & DRESS CODE TRÊN NỀN KEM
+   5. ĐỊA ĐIỂM, BẢN ĐỒ GOOGLE MAPS & DRESS CODE TRÊN NỀN KEM
    ========================================================================= */
 .light-section {
   text-align: center;
   padding: 36px 26px 40px;
 }
 
-.map-card {
-  max-width: 500px;
-  margin: 14px auto 34px;
-  background: rgba(255, 253, 249, 0.88);
-  border: 1px solid rgba(81, 20, 25, 0.16);
-  border-radius: 14px;
-  padding: 24px 20px;
-  box-shadow: 0 10px 26px rgba(50, 7, 10, 0.08);
-}
-
-.map-venue-title {
-  margin: 0 0 6px;
-  font-size: 14.5px;
+.loc-venue-title {
+  margin: 6px 0 3px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--burgundy);
 }
 
-.map-venue-addr {
+.loc-venue-addr {
   margin: 0 0 18px;
   font-size: 14px;
-  color: rgba(81, 20, 25, 0.86);
+  color: rgba(81, 20, 25, 0.84);
+}
+
+.map-showcase {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  aspect-ratio: 632 / 675;
+  height: auto;
+  margin: 0 auto 14px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(81, 20, 25, 0.18);
+  box-shadow: 0 12px 28px rgba(50, 7, 10, 0.16);
+  background: #2e3b2e;
+}
+
+.map-bg-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.map-showcase:hover .map-bg-img {
+  transform: scale(1.02);
+}
+
+/* Hộp thông tin nổi đặt gọn góc dưới phải (vùng cây xanh trống) để lộ trọn cả 4 mốc trên bản đồ */
+.map-float-card {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  max-width: 222px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+  z-index: 3;
+}
+
+.map-float-name {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f1f1f;
+  line-height: 1.25;
+}
+
+.map-float-addr {
+  margin: 0 0 9px;
+  font-size: 11.2px;
+  color: #555;
+  line-height: 1.35;
+}
+
+.map-float-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-open-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1a73e8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(26, 115, 232, 0.35);
+  transition: background 0.2s ease;
+}
+
+.map-open-pill:hover {
+  background: #1558b0;
+}
+
+.map-dir-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8f0fe;
+  color: #1a73e8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.map-dir-icon-btn:hover {
+  background: #d2e3fc;
+}
+
+/* Ảnh thực tế cổng nhà góc trên phải (vùng cây trống) để không che Công ty TNHH Tiên Oanh */
+.map-house-thumb {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 82px;
+  height: 66px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  padding: 0;
+  cursor: pointer;
+  background: #222;
+  z-index: 3;
+  transition: transform 0.2s ease;
+}
+
+.map-house-thumb:hover {
+  transform: scale(1.06);
+}
+
+.map-house-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.map-house-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 4px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.map-bottom-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px auto 34px;
+}
+
+.map-direct-link,
+.map-copy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.map-direct-link:hover,
+.map-copy-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.map-action-dot {
+  color: rgba(81, 20, 25, 0.35);
 }
 
 .btn-row {
@@ -1289,15 +1440,6 @@ body.intro-locked {
   background: var(--burgundy);
   color: #fff;
   transform: translateY(-1px);
-}
-
-.btn-dir-primary {
-  background: var(--burgundy);
-  color: var(--cream-card);
-}
-
-.btn-dir-primary:hover {
-  background: var(--burgundy-deep);
 }
 
 .dress-wrap {
@@ -1797,18 +1939,31 @@ body.intro-locked .music-fab {
     font-size: 15px;
   }
   .envelope-stage {
-    width: 286px;
-    height: 286px;
+    width: 302px;
+    height: 326px;
+    margin: 18px auto 22px;
   }
-  .env-floral-left {
-    left: -24px;
-    top: -18px;
-    width: 112px;
+  .env-back {
+    height: 294px;
   }
   .env-photo-card {
-    width: 182px;
-    height: 218px;
+    width: 196px;
+    height: 252px;
     right: 10px;
+    top: 14px;
+  }
+  .env-floral-left {
+    left: -4px;
+    top: -62px;
+    width: 150px;
+  }
+  .env-front {
+    height: 190px;
+  }
+  .env-wax-seal {
+    width: 58px;
+    height: 58px;
+    bottom: 69px;
   }
   .hero-name-line {
     font-size: 42px;
@@ -1817,9 +1972,9 @@ body.intro-locked .music-fab {
     font-size: 98px;
   }
 
-  /* Thẻ đỏ đậm & hoa viền trên mobile: 100% nguyên vẹn, không che chữ/số */
+  /* Thẻ đỏ đậm & hoa viền trên mobile: bông to hơn, đầy đặn hơn, không che chữ/số */
   .card-section {
-    padding: 10px 18px 22px;
+    padding: 10px 22px 22px;
   }
   .burgundy-card {
     padding: 32px 16px 34px;
@@ -1828,20 +1983,20 @@ body.intro-locked .music-fab {
     z-index: 2;
   }
   .floral-edge-right {
-    width: clamp(66px, 18.5vw, 84px);
-    right: -18px;
-    top: 33%;
+    width: clamp(92px, 25.5vw, 112px);
+    right: -22px;
+    top: 26%;
     bottom: auto;
   }
   .floral-edge-left {
-    width: clamp(68px, 19vw, 86px);
-    left: -18px;
-    top: 10%;
+    width: clamp(90px, 25vw, 108px);
+    left: -22px;
+    top: 2%;
   }
   .floral-edge-top-right {
-    width: clamp(64px, 18vw, 80px);
-    right: -18px;
-    top: -40px;
+    width: clamp(86px, 24vw, 104px);
+    right: -22px;
+    top: -48px;
   }
 
   .card-heading {
@@ -1855,12 +2010,12 @@ body.intro-locked .music-fab {
     font-size: 9.8px;
   }
   .ref-announce-lead {
-    font-size: 13px;
-    padding: 0 26px;
+    font-size: 12.5px;
+    padding: 0 38px;
   }
   .ref-person-name {
-    font-size: clamp(22px, 6vw, 28px);
-    padding: 0 34px;
+    font-size: clamp(21px, 5.7vw, 27px);
+    padding: 0 36px;
   }
   .ref-ceremony-lead {
     font-size: 12px;
@@ -1875,6 +2030,10 @@ body.intro-locked .music-fab {
   .ref-lunar {
     font-size: 10.5px;
     padding: 0 22px;
+  }
+  #partyCard .ref-lunar {
+    padding: 0 60px;
+    line-height: 1.48;
   }
   .ref-countdown-line {
     font-size: 14.5px;
@@ -1905,7 +2064,7 @@ body.intro-locked .music-fab {
 
   /* Timeline mobile */
   #timelineCard {
-    padding-top: 38px;
+    padding-top: 52px;
   }
   .center-timeline::before,
   .ct-dot {
@@ -1924,23 +2083,62 @@ body.intro-locked .music-fab {
   .ct-title {
     font-size: 13px;
     padding-left: 14px;
-    padding-right: 42px;
+    padding-right: 52px;
   }
 
-  /* Địa điểm & RSVP mobile */
+  /* Địa điểm & bản đồ mobile */
   .light-section {
     padding: 28px 18px 30px;
   }
+  .map-showcase {
+    aspect-ratio: 632 / 675;
+    height: auto;
+  }
+  .map-bg-img {
+    object-position: center center;
+  }
+  .map-float-card {
+    top: auto;
+    left: auto;
+    right: 8px;
+    bottom: 8px;
+    max-width: 156px;
+    padding: 7px 9px;
+  }
+  .map-float-name {
+    font-size: 11.5px;
+  }
+  .map-float-addr {
+    font-size: 9.6px;
+    margin-bottom: 6px;
+  }
+  .map-open-pill {
+    padding: 4px 8px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  .map-dir-icon-btn {
+    width: 24px;
+    height: 24px;
+  }
+  .map-house-thumb {
+    right: 8px;
+    top: 8px;
+    left: auto;
+    bottom: auto;
+    width: 68px;
+    height: 54px;
+  }
   .rsvp-section {
-    padding: 22px 18px 28px;
+    padding: 22px 22px 28px;
   }
   .paper-note-card {
-    padding: 28px 18px 58px;
+    padding: 28px 18px 72px;
   }
   .floral-corner-rsvp {
-    width: 82px;
-    left: -16px;
-    bottom: -22px;
+    width: clamp(98px, 27vw, 116px);
+    left: -20px;
+    bottom: -26px;
   }
   .form-row {
     grid-template-columns: 1fr;
